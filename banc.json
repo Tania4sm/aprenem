@@ -1,0 +1,78 @@
+{
+  "Aday": [
+    [
+      "En Biel té una capsa blava. Hi guarda tres cotxes.",
+      "De quin color és la capsa?",
+      "Blava",
+      "Verda",
+      "Groga",
+      "Què hi guarda?",
+      "Tres cotxes",
+      "Tres llibres",
+      "Dos gats"
+    ],
+    [
+      "La Jana va a l’hort. Hi troba una pastanaga i la posa al cistell.",
+      "On va la Jana?",
+      "A l’hort",
+      "Al mar",
+      "A l’escola",
+      "Què hi troba?",
+      "Una pastanaga",
+      "Una poma",
+      "Una flor"
+    ]
+  ],
+  "Daniela": [
+    [
+      "La Bruna va sentir un miol darrere la porta. Quan la va obrir, va veure un gat amb el pèl moll. Va buscar una tovallola.",
+      "Per què va buscar una tovallola?",
+      "Per eixugar el gat",
+      "Per netejar la porta",
+      "Per seure a terra",
+      "Què va sentir la Bruna?",
+      "Un miol",
+      "Un lladruc",
+      "Un tro"
+    ],
+    [
+      "En Martí va preparar els esquís abans de dormir. L’endemà es va llevar ben d’hora perquè havia quedat amb els seus cosins a la muntanya.",
+      "Per què es va llevar d’hora?",
+      "Havia quedat amb els cosins",
+      "Havia d’anar a l’escola",
+      "Volia tornar a dormir",
+      "Què havia preparat la nit abans?",
+      "Els esquís",
+      "La bicicleta",
+      "La pilota"
+    ]
+  ],
+  "spellEasy": [
+    [
+      "Completa: co_nill (animal amb orelles llargues)",
+      "n",
+      "m",
+      "l"
+    ],
+    [
+      "Completa: ga__ina (ocell de granja)",
+      "ll",
+      "ny",
+      "rr"
+    ]
+  ],
+  "spellHard": [
+    [
+      "Completa: __itarra (instrument)",
+      "gu",
+      "g",
+      "qu"
+    ],
+    [
+      "Completa: munta__a (relleu alt)",
+      "ny",
+      "ll",
+      "tx"
+    ]
+  ]
+}
