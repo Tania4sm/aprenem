@@ -645,7 +645,7 @@ root.addEventListener('click',e=>{
   if(a==='family'){family();return}
   if(a==='repeatread'){reading();return}
   if(a.startsWith('p')){who=a.slice(1);page==='family'?family():home();return}
-  if(a.startsWith('c')){begin(+a.slice(1));return}
+  if(/^c\d+$/.test(a)){begin(+a.slice(1));return}
   if(a.startsWith('ans')){
     if(answered||b.disabled)return;
     selectedOpt=+a.slice(3);
