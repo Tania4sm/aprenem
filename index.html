@@ -225,9 +225,24 @@ function stop(){if(clock){clearInterval(clock);clock=null}}
 function btn(t,a,cl=''){return `<button class="${cl}" data-a="${a}">${t}</button>`}
 function isSmall(){return who==='Aday'}
 
-function makeMCQ(text,opts,correctIdx=0,story='',why='',label=''){
+function makeMCQ(text,opts,correctIdx=0,story='',why='',label='',hasPad=false){
   let a=shuffle(opts.map((v,i)=>({v,ok:i===correctIdx})));
-  return {kind:'mcq',label,text,opts:a.map(x=>x.v),correct:a.findIndex(x=>x.ok),story,why};
+  return {kind:'mcq',label,text,opts:a.map(x=>x.v),correct:a.findIndex(x=>x.ok),story,why,hasPad};
+}
+
+function initWorkpad(){
+  const canvas=document.querySelector('#workpad');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const rect=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  canvas.width=rect.width*dpr; canvas.height=230*dpr;
+  ctx.scale(dpr,dpr); ctx.lineWidth=3; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#302d49';
+  let drawing=false;
+  const point=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const [x,y]=point(e);ctx.beginPath();ctx.moveTo(x,y);e.preventDefault()});
+  canvas.addEventListener('pointermove',e=>{if(!drawing)return;const [x,y]=point(e);ctx.lineTo(x,y);ctx.stroke();e.preventDefault()});
+  canvas.addEventListener('pointerup',()=>drawing=false);
+  canvas.addEventListener('pointercancel',()=>drawing=false);
 }
 
 /* ==================== GENERADORS DE MATEMÀTIQUES ==================== */
@@ -295,9 +310,9 @@ function makeProblem(forceMcq=null){
   let useMcq=forceMcq!==null?forceMcq:(rand(2)===0);
   if(useMcq){
     let opts=[ans,ans+1,Math.max(0,ans-1),ans+10];
-    return makeMCQ(text,opts.map(String),0,'',`Cal ${sub?'restar':'sumar'}: ${x} ${sub?'−':'+'} ${y} = ${ans}.`,'Problema (A/B/C/D)');
+    return makeMCQ(text,opts.map(String),0,'',`Cal ${sub?'restar':'sumar'}: ${x} ${sub?'−':'+'} ${y} = ${ans}.`,'Problema (A/B/C/D)',true);
   }
-  return {kind:'input',label:'Problema (escriu la resposta)',text,answer:ans,why:`Cal ${sub?'restar':'sumar'}: ${x} ${sub?'−':'+'} ${y} = ${ans}.`};
+  return {kind:'input',label:'Problema (escriu la resposta)',text,answer:ans,why:`Cal ${sub?'restar':'sumar'}: ${x} ${sub?'−':'+'} ${y} = ${ans}.`,hasPad:true};
 }
 
 function buildSpellQuestion(item){
@@ -430,6 +445,13 @@ function show(){
       ${v.label?`<span class="badge">${v.label}</span>`:''}
       ${v.story?`<div class="story" style="margin-bottom:14px">${v.story}</div>`:''}
       <h2>${v.text}</h2>
+      ${v.hasPad?`
+        <p class="muted" style="margin-bottom:6px">Pissarra per fer les operacions amb Apple Pencil o dit (esborrar només neteja el traç):</p>
+        <canvas id="workpad" aria-label="Pissarra per fer càlculs"></canvas>
+        <div class="row" style="margin:10px 0 14px">
+          <button data-a="clearpad">🧽 Esborrar traç</button>
+        </div>
+      `:''}
       ${v.opts.map((o,i)=>`<button class="opt" data-a="ans${i}"><span class="opt-letter">${letters[i]||i+1}</span>${o}</button>`).join('')}
       <div class="row" style="margin-top:14px">
         <button id="btn-confirm-mcq" data-a="confirmmcq" class="primary" disabled>Confirmar resposta</button>
@@ -437,6 +459,7 @@ function show(){
       <div id="fb" aria-live="polite"></div>
     </div>
   `;
+  if(v.hasPad) initWorkpad();
 }
 
 function showInput(v){
@@ -448,10 +471,18 @@ function showInput(v){
       ${v.label?`<span class="badge">${v.label}</span>`:''}
       <h2>${v.text}</h2>
       <input id="written-answer" class="answer-input" inputmode="numeric" autocomplete="off" placeholder="Resultat">
-      <div class="row"><button data-a="checkwritten" class="primary">Enviar resposta</button></div>
+      ${v.hasPad?`
+        <p class="muted" style="margin-bottom:6px">Pissarra per fer les operacions amb Apple Pencil o dit (esborrar només neteja el traç):</p>
+        <canvas id="workpad" aria-label="Pissarra per fer càlculs"></canvas>
+      `:''}
+      <div class="row" style="margin-top:12px">
+        ${v.hasPad?`<button data-a="clearpad">🧽 Esborrar traç</button>`:''}
+        <button data-a="checkwritten" class="primary">Enviar resposta</button>
+      </div>
       <div id="fb" aria-live="polite"></div>
     </div>
   `;
+  if(v.hasPad) initWorkpad();
 }
 
 function showAnagram(v){
@@ -532,16 +563,7 @@ function showArithmetic(v){
       <div id="fb" aria-live="polite"></div>
     </div>
   `;
-  const canvas=document.querySelector('#workpad'), ctx=canvas.getContext('2d');
-  const rect=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
-  canvas.width=rect.width*dpr; canvas.height=230*dpr;
-  ctx.scale(dpr,dpr); ctx.lineWidth=3; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#302d49';
-  let drawing=false;
-  const point=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
-  canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const [x,y]=point(e);ctx.beginPath();ctx.moveTo(x,y);e.preventDefault()});
-  canvas.addEventListener('pointermove',e=>{if(!drawing)return;const [x,y]=point(e);ctx.lineTo(x,y);ctx.stroke();e.preventDefault()});
-  canvas.addEventListener('pointerup',()=>drawing=false);
-  canvas.addEventListener('pointercancel',()=>drawing=false);
+  initWorkpad();
 }
 
 function answer(i,b){
