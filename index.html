@@ -238,7 +238,8 @@ function makeMCQ(text,opts,correctIdx=0,story='',why='',label=''){
 function makeVerticalCarry(isSub){
   if(isSmall()){
     let x=10+rand(25), y=2+rand(9);
-    if(isSub){ if(y>x)[x,y]=[y,x]; return {kind:'written',label:'Càlcul en vertical',x,y,op:'−',answer:x-y,why:`${x} −${y} = ${x-y}.`}; } return {kind:'written',label:'Càlcul en vertical',x,y,op:'+',answer:x+y,why:`${x} + ${y} =${x+y}.`};
+    if(isSub){ if(y>x)[x,y]=[y,x]; return {kind:'written',label:'Càlcul en vertical',x,y,op:'−',answer:x-y,why:`${x} − ${y} = ${x-y}.`}; }
+    return {kind:'written',label:'Càlcul en vertical',x,y,op:'+',answer:x+y,why:`${x} + ${y} = ${x+y}.`};
   }
   // Daniela / Convidat: forcem portant-ne!
   let x,y;
@@ -251,7 +252,7 @@ function makeVerticalCarry(isSub){
     let u1=rand(6), u2=u1+1+rand(9-u1); if(u2>9)u2=9;
     let d2=1+rand(4), d1=d2+1+rand(4);
     x=d1*10+u1; y=d2*10+u2;
-    return {kind:'written',label:'Resta portant-ne',x,y,op:'−',answer:x-y,why:`Com que ${u1} <${u2}, demanem una desena al ${d1}. Resultat: ${x-y}.`};
+    return {kind:'written',label:'Resta portant-ne',x,y,op:'−',answer:x-y,why:`Com que ${u1} < ${u2}, demanem una desena al ${d1}. Resultat: ${x-y}.`};
   }
 }
 
@@ -262,16 +263,28 @@ function makeMentalMath(){
   let sub=rand(2)===1;
   if(sub&&y>x)[x,y]=[y,x];
   let ans=sub?x-y:x+y;
-  return {kind:'input',label:'Càlcul mental',text:`Resol mentalment: ${x}${sub?'−':'+'} ${y} = ?`,answer:ans,why:`${x} ${sub?'−':'+'}${y} = ${ans}.`}; }  function makeMultQuestion(){ let small=isSmall(); let a=small?(1+rand(3)):(2+rand(6)); let b=small?(2+rand(4)):(2+rand(9)); let prod=a*b; let mode=rand(3); if(mode===0){ let opts=[prod,prod+a,Math.max(1,prod-b),prod+2]; opts=[...new Set(opts)]; while(opts.length<4)opts.push(prod+opts.length+1); return makeMCQ(`Quant és ${a} × ${b}?`,opts.slice(0,4).map(String),0,'',`${a} × ${b} =${prod}.`,'Joc de multiplicacions');
+  return {kind:'input',label:'Càlcul mental',text:`Resol mentalment: ${x} ${sub?'−':'+'} ${y} = ?`,answer:ans,why:`${x} ${sub?'−':'+'} ${y} = ${ans}.`};
+}
+
+function makeMultQuestion(){
+  let small=isSmall();
+  let a=small?(1+rand(3)):(2+rand(6));
+  let b=small?(2+rand(4)):(2+rand(9));
+  let prod=a*b;
+  let mode=rand(3);
+  if(mode===0){
+    let opts=[prod,prod+a,Math.max(1,prod-b),prod+2];
+    opts=[...new Set(opts)]; while(opts.length<4)opts.push(prod+opts.length+1);
+    return makeMCQ(`Quant és ${a} × ${b}?`,opts.slice(0,4).map(String),0,'',`${a} × ${b} = ${prod}.`,'Joc de multiplicacions');
   } else if(mode===1){
     let opts=[b,b+1,Math.max(1,b-1),b+2];
-    return makeMCQ(`Troba el número que falta: ${a} × ___ = ${prod}`,opts.map(String),0,'',`${a} × ${b} =${prod}.`,'Completa la multiplicació');
+    return makeMCQ(`Troba el número que falta: ${a} × ___ = ${prod}`,opts.map(String),0,'',`${a} × ${b} = ${prod}.`,'Completa la multiplicació');
   } else {
     let repeated=Array(b).fill(a).join(' + ');
     let wrong1=Array(Math.max(1,b-1)).fill(a).join(' + ');
     let wrong2=Array(b).fill(a+1).join(' + ');
-    let wrong3=`${a} +${b}`;
-    return makeMCQ(`Quina suma és igual a ${a} ×${b}?`,[repeated,wrong1,wrong2,wrong3],0,'',`${a} ×${b} vol dir sumar ${a} un total de${b} vegades.`,'Multiplicar és sumar iguals');
+    let wrong3=`${a} + ${b}`;
+    return makeMCQ(`Quina suma és igual a ${a} × ${b}?`,[repeated,wrong1,wrong2,wrong3],0,'',`${a} × ${b} vol dir sumar ${a} un total de ${b} vegades.`,'Multiplicar és sumar iguals');
   }
 }
 
@@ -283,11 +296,13 @@ function makeProblem(forceMcq=null){
   if(sub&&y>x)[x,y]=[y,x];
   let ans=sub?x-y:x+y;
   let items=shuffle(['galetes','cromos','llapis','globus','llibres','caniques'])[0];
-  let text=sub?`A una capsa hi havia ${x}${items} i n’hem agafat ${y}. Quants en queden?`:`Tenim ${x}${items} i n’hem comprat ${y} més. Quants en tenim ara?`;
+  let text=sub?`A una capsa hi havia ${x} ${items} i n’hem agafat ${y}. Quants en queden?`:`Tenim ${x} ${items} i n’hem comprat ${y} més. Quants en tenim ara?`;
   let useMcq=forceMcq!==null?forceMcq:(rand(2)===0);
   if(useMcq){
     let opts=[ans,ans+1,Math.max(0,ans-1),ans+10];
-    return makeMCQ(text,opts.map(String),0,'',`Cal ${sub?'restar':'sumar'}:${x} ${sub?'−':'+'}${y} = ${ans}.`,'Problema (A/B/C/D)'); } return {kind:'input',label:'Problema (escriu la resposta)',text,answer:ans,why:`Cal ${sub?'restar':'sumar'}: ${x}${sub?'−':'+'} ${y} =${ans}.`};
+    return makeMCQ(text,opts.map(String),0,'',`Cal ${sub?'restar':'sumar'}: ${x} ${sub?'−':'+'} ${y} = ${ans}.`,'Problema (A/B/C/D)');
+  }
+  return {kind:'input',label:'Problema (escriu la resposta)',text,answer:ans,why:`Cal ${sub?'restar':'sumar'}: ${x} ${sub?'−':'+'} ${y} = ${ans}.`};
 }
 
 function buildSpellQuestion(item){
@@ -326,7 +341,7 @@ function generate(c){
       makeVerticalCarry(true),
       makeVerticalCarry(rand(2)===1),
       makeMentalMath(),
-      (()=>{let p=makeVerticalCarry(rand(2)===1);let opts=[p.answer,p.answer+1,Math.max(0,p.answer-1),p.answer+10];return makeMCQ(`Tria el resultat correcte: ${p.x} ${p.op}${p.y}`,opts.map(String),0,'',p.why,'Tria la resposta')})()
+      (()=>{let p=makeVerticalCarry(rand(2)===1);let opts=[p.answer,p.answer+1,Math.max(0,p.answer-1),p.answer+10];return makeMCQ(`Tria el resultat correcte: ${p.x} ${p.op} ${p.y}`,opts.map(String),0,'',p.why,'Tria la resposta')})()
     ];
   }
   if(c===4){
@@ -377,7 +392,8 @@ function home(){
       <p style="margin:6px 0 0">${profileHints[who]}</p>
     </div>
     <div class="row" style="margin:18px 0">${names.map(n=>btn(n,'p'+n,who===n?'active':'')).join('')}</div>
-    <div class="stat"><b>Les meves missions</b><span>⭐ ${db[who].length}</span></div>${groups.map(g=>`
+    <div class="stat"><b>Les meves missions</b><span>⭐ ${db[who].length}</span></div>
+    ${groups.map(g=>`
       <section class="folder">
         <div class="folderhead"><span class="foldericon">${g.emoji}</span><span>${g.title}</span></div>
         <p class="muted" style="margin:0 0 8px">${g.hint}</p>
@@ -416,12 +432,13 @@ function show(){
   const letters=['A','B','C','D'];
   root.innerHTML=`
     ${btn('‹ Missions','home','back')}
-    <div class="stat"><b>${icons[cat]}${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
+    <div class="stat"><b>${icons[cat]} ${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
     <div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div>
     <div class="panel">
       ${v.label?`<span class="badge">${v.label}</span>`:''}
       ${v.story?`<div class="story" style="margin-bottom:14px">${v.story}</div>`:''}
-      <h2>${v.text}</h2>${v.opts.map((o,i)=>`<button class="opt" data-a="ans${i}"><span class="opt-letter">${letters[i]||i+1}</span>${o}</button>`).join('')}
+      <h2>${v.text}</h2>
+      ${v.opts.map((o,i)=>`<button class="opt" data-a="ans${i}"><span class="opt-letter">${letters[i]||i+1}</span>${o}</button>`).join('')}
       <div id="fb" aria-live="polite"></div>
     </div>
   `;
@@ -430,7 +447,7 @@ function show(){
 function showInput(v){
   root.innerHTML=`
     ${btn('‹ Missions','home','back')}
-    <div class="stat"><b>${icons[cat]}${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
+    <div class="stat"><b>${icons[cat]} ${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
     <div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div>
     <div class="panel">
       ${v.label?`<span class="badge">${v.label}</span>`:''}
@@ -449,7 +466,7 @@ function renderAnagram(v){
   let currentWord=anagramPick.map(i=>v.letters[i]).join('');
   root.innerHTML=`
     ${btn('‹ Missions','home','back')}
-    <div class="stat"><b>${icons[cat]}${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
+    <div class="stat"><b>${icons[cat]} ${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
     <div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div>
     <div class="panel">
       <span class="badge">${v.label||'Ordena les lletres'}</span>
@@ -474,12 +491,13 @@ function showOrder(v){
 function renderOrder(v){
   root.innerHTML=`
     ${btn('‹ Missions','home','back')}
-    <div class="stat"><b>${icons[cat]}${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
+    <div class="stat"><b>${icons[cat]} ${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
     <div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div>
     <div class="panel">
       <span class="badge">${v.label||'Ordena els fets'}</span>
       <div class="story" style="margin-bottom:14px">${v.story}</div>
-      <h2>${v.text}</h2>${v.shuffled.map((txt,i)=>{
+      <h2>${v.text}</h2>
+      ${v.shuffled.map((txt,i)=>{
         let pos=orderPick.indexOf(i);
         return `<button class="order-item" data-a="opick${i}" ${pos>=0||answered?'disabled':''}>
           <span>${pos>=0?`<span class="order-num">${pos+1}</span>`:''}${txt}</span>
@@ -497,7 +515,7 @@ function renderOrder(v){
 function showArithmetic(v){
   root.innerHTML=`
     ${btn('‹ Missions','home','back')}
-    <div class="stat"><b>${icons[cat]}${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
+    <div class="stat"><b>${icons[cat]} ${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
     <div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div>
     <div class="panel">
       ${v.label?`<span class="badge">${v.label}</span>`:''}
@@ -552,7 +570,8 @@ function reading(){
   root.innerHTML=`
     ${btn('‹ Missions','home','back')}
     <h2>⏱️ Fluïdesa i velocitat lectora</h2>
-    <p>Llegeix en veu alta, amb calma i respectant els punts. El text té <b>${readWords} paraules</b>.</p>${prev?`<div class="compare-box">📊 <b>Última vegada en aquesta lectura:</b> ${prev.sec} s · ${prev.ppm} paraules/min</div>`:''}
+    <p>Llegeix en veu alta, amb calma i respectant els punts. El text té <b>${readWords} paraules</b>.</p>
+    ${prev?`<div class="compare-box">📊 <b>Última vegada en aquesta lectura:</b> ${prev.sec} s · ${prev.ppm} paraules/min</div>`:''}
     <div class="story">${readText}</div>
     <p class="muted">El cronòmetre és opcional.</p>
     <div id="clock" style="font-size:30px;font-weight:700;margin:8px 0">0 s</div>
@@ -597,7 +616,7 @@ function record(data){
 /* ==================== MEMÒRIA ==================== */
 let deck=[],openCards=[],matched=[],locked=false,memMoves=0,memToken=0;
 function memoryStart(){deck=shuffle(['🐱','🐶','🦊','🐸','🐼','🦋'].flatMap(x=>[x,x]));openCards=[];matched=[];locked=false;memMoves=0;memToken++;memoryShow()}
-function memoryShow(){page='memory';root.innerHTML=`${btn('‹ Missions','home','back')}<h2>🃏 Joc de memòria</h2><p>Gira dues cartes i troba les parelles.</p><div class="stat"><b>Parelles: ${matched.length/2}/6</b><span>Intents:${memMoves}</span></div><div class="memorygrid">${deck.map((v,i)=>`<button class="memory ${matched.includes(i)?'done':''}" data-a="mem${i}" ${matched.includes(i)?'disabled':''}>${matched.includes(i)||openCards.includes(i)?v:'❓'}</button>`).join('')}</div>`}
+function memoryShow(){page='memory';root.innerHTML=`${btn('‹ Missions','home','back')}<h2>🃏 Joc de memòria</h2><p>Gira dues cartes i troba les parelles.</p><div class="stat"><b>Parelles: ${matched.length/2}/6</b><span>Intents: ${memMoves}</span></div><div class="memorygrid">${deck.map((v,i)=>`<button class="memory ${matched.includes(i)?'done':''}" data-a="mem${i}" ${matched.includes(i)?'disabled':''}>${matched.includes(i)||openCards.includes(i)?v:'❓'}</button>`).join('')}</div>`}
 function memoryFlip(i){if(locked||matched.includes(i)||openCards.includes(i))return;openCards.push(i);memoryShow();if(openCards.length===2){memMoves++;let [a,b]=openCards;if(deck[a]===deck[b]){matched.push(a,b);openCards=[];if(matched.length===deck.length){record({cat:6,moves:memMoves});return}memoryShow()}else{locked=true;let token=memToken;setTimeout(()=>{if(page==='memory'&&token===memToken){openCards=[];locked=false;memoryShow()}},850)}}}
 
 /* ==================== PROGRÉS FAMÍLIA ==================== */
@@ -608,11 +627,126 @@ function family(){
     <h1>Progrés de família</h1>
     <div class="row">${names.map(n=>btn(n,'p'+n,who===n?'active':'')).join('')}</div>
     <div class="panel">
-      <h2>⭐ ${s.length} missions</h2>${cats.map((c,i)=>{
+      <h2>⭐ ${s.length} missions</h2>
+      ${cats.map((c,i)=>{
         let r=s.filter(x=>x.cat===i),total=r.reduce((a,x)=>a+(x.total||0),0),correct=r.reduce((a,x)=>a+(x.score||0),0);
         return `<div class="stat"><b>${icons[i]} ${c}</b><span>${r.length} missions</span></div>${total?`<div class="track"><div class="fill" style="width:${100*correct/total}%"></div></div><p class="muted">${correct}/${total} encerts al primer intent</p>`:''}`;
       }).join('')}
     </div>
     <h2>Historial</h2>
     ${s.length?[...s].reverse().map(x=>`<div class="history">${new Date(x.date).toLocaleDateString('ca-ES')} · ${cats[x.cat]||'Missió'} ${x.total?`· ${x.score}/${x.total} al primer intent`:''}${x.sec?` · ${x.sec} s · ${Math.round(x.words*60/x.sec)} p/m`:''}${x.feel!==undefined?(x.feel?' · Amb dificultat':' · Bé'):''}${x.moves?` · ${x.moves} intents`:''}</div>`).join(''):'<p>Encara no hi ha missions registrades.</p>'}
-    <p class="muted">Dades des
+    <p class="muted">Dades desades localment en aquest dispositiu.</p>
+    ${btn('Exportar còpia','export','back')}
+  `;
+}
+
+/* ==================== ESDEVENIMENTS ==================== */
+root.addEventListener('click',e=>{
+  let b=e.target.closest('button'); if(!b)return;
+  let a=b.dataset.a; if(!a)return;
+  if(a==='home'){home();return}
+  if(a==='family'){family();return}
+  if(a==='repeatread'){reading();return}
+  if(a.startsWith('p')){who=a.slice(1);page==='family'?family():home();return}
+  if(a.startsWith('c')){begin(+a.slice(1));return}
+  if(a.startsWith('ans')){answer(+a.slice(3),b);return}
+  if(a.startsWith('mem')){memoryFlip(+a.slice(3));return}
+  if(a==='next'){idx++;show();return}
+  if(a==='start'){
+    started=Date.now(); b.dataset.a='stop'; b.textContent='He acabat de llegir';
+    let unt=root.querySelector('[data-a="untimed"]'); if(unt)unt.disabled=true;
+    clock=setInterval(()=>{let el=document.querySelector('#clock');if(el)el.textContent=Math.floor((Date.now()-started)/1000)+' s'},250);
+    return;
+  }
+  if(a==='stop'){readEnd(Math.max(1,Math.round((Date.now()-started)/1000)));return}
+  if(a==='untimed'){readEnd(0);return}
+  if(a.startsWith('feel')){record({cat:1,sec:readSec,words:readWords,feel:+a.slice(4)});return}
+  if(a==='clearpad'){
+    let c=document.querySelector('#workpad');
+    if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);
+    return;
+  }
+  if(a==='checkwritten'){
+    if(answered)return;
+    let field=document.querySelector('#written-answer'), v=qs[idx], fb=document.querySelector('#fb');
+    let raw=field.value.trim(), val=Number(raw);
+    if(raw===''||!Number.isFinite(val)){
+      fb.innerHTML='<div class="feedback err">Escriu el resultat a la casella abans d’enviar.</div>';return;
+    }
+    if(val!==v.answer){
+      tries++;
+      fb.innerHTML='<div class="feedback err">💡 Encara no és correcte. Revisa els càlculs i torna-ho a provar!</div>';
+      return;
+    }
+    answered=true; if(!tries)score++;
+    let opRes=document.querySelector('#op-res'); if(opRes)opRes.textContent=v.answer;
+    fb.innerHTML=`<div class="feedback">🎉 Molt bé! ${v.why}</div>${btn('Següent operació →','next','primary')}`;
+    return;
+  }
+  if(a.startsWith('apick')){
+    if(answered)return;
+    anagramPick.push(+a.slice(5));
+    renderAnagram(qs[idx]);
+    return;
+  }
+  if(a==='aclear'){
+    if(answered)return;
+    anagramPick=[];
+    renderAnagram(qs[idx]);
+    return;
+  }
+  if(a==='acheck'){
+    if(answered)return;
+    let v=qs[idx], formed=anagramPick.map(i=>v.letters[i]).join('').toUpperCase(), fb=document.querySelector('#fb');
+    if(formed===v.word.toUpperCase()){
+      answered=true; if(!tries)score++;
+      renderAnagram(v);
+      document.querySelector('#fb').innerHTML=`<div class="feedback">🎉 Perfecte! ${v.why}</div>${btn('Següent →','next','primary')}`;
+    } else {
+      tries++;
+      fb.innerHTML='<div class="feedback err">💡 No és del tot exacte. Esborra les lletres i torna-ho a provar!</div>';
+    }
+    return;
+  }
+  if(a.startsWith('opick')){
+    if(answered)return;
+    orderPick.push(+a.slice(5));
+    renderOrder(qs[idx]);
+    return;
+  }
+  if(a==='oclear'){
+    if(answered)return;
+    orderPick=[];
+    renderOrder(qs[idx]);
+    return;
+  }
+  if(a==='ocheck'){
+    if(answered)return;
+    let v=qs[idx], chosen=orderPick.map(i=>v.shuffled[i]);
+    let ok=chosen.every((txt,i)=>txt===v.correctOrder[i]);
+    if(ok){
+      answered=true; if(!tries)score++;
+      renderOrder(v);
+      document.querySelector('#fb').innerHTML=`<div class="feedback">🎉 Genial! ${v.why}</div>${btn('Següent →','next','primary')}`;
+    } else {
+      tries++;
+      document.querySelector('#fb').innerHTML='<div class="feedback err">💡 L’ordre no coincideix del tot. Revisa el text i torna a ordenar!</div>';
+    }
+    return;
+  }
+  if(a==='export'){
+    let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),
+        url=URL.createObjectURL(blob),
+        link=document.createElement('a');
+    link.href=url; link.download='aprenem-progres.json'; link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+});
+
+home();
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>{});
+}
+</script>
+</body>
+</html>
