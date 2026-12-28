@@ -1,77 +1,618 @@
 <!doctype html>
-<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#6150a1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>APRENEM</title>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#6150a1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>APRENEM</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 4%,#fff0f5 0,transparent 26%),radial-gradient(circle at 95% 18%,#e9f4ff 0,transparent 24%),#fffaf2;color:#302d49;font:18px system-ui,-apple-system,sans-serif}main{max-width:820px;margin:auto;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}h1{font-size:clamp(28px,5vw,42px);margin:8px 0}h2{font-size:25px}p{line-height:1.55}button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;padding:14px;background:white;touch-action:manipulation}button:focus-visible{outline:3px solid #6250a0}button:disabled{opacity:.75}.hero{background:linear-gradient(135deg,#e9e0ff 0%,#f8e4f2 55%,#e0f2ff 100%);border:2px solid #fff;border-radius:28px;padding:26px;box-shadow:0 8px 22px #8e79b51c}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row button{flex:1;border:2px solid #f0eafa;box-shadow:0 3px 10px #55466b0b}.row button.active{border:2px solid #7964c4}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:105px;text-align:left;font-weight:700;border:2px solid #ffffffa8;box-shadow:0 5px 14px #55466b12;transition:transform .15s ease,box-shadow .15s ease}.tile:active{transform:scale(.98)}.emoji{font-size:32px;display:block;margin-bottom:6px}.panel{background:#fff;border:2px solid #f1eafa;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #55466b0d}.primary{background:#6150a1;color:white;font-weight:650}.opt{display:block;width:100%;text-align:left;background:#f1edfa;margin:10px 0}.muted{color:#625e72;font-size:15px}.track{height:10px;background:#e5dfef;border-radius:20px;overflow:hidden}.fill{height:100%;background:#7964c4}.story{background:#fff0d4;border-radius:16px;padding:18px;line-height:1.7;font-size:22px}.feedback{background:#e1f3e7;padding:12px;border-radius:12px;margin:12px 0}.active{outline:3px solid #6150a1;background:#e5dcff}.stat{display:flex;justify-content:space-between;gap:10px;margin:12px 0}.back{background:transparent;color:#6150a1;padding:8px 0}.history{border-bottom:1px solid #ddd;padding:10px}.memory{font-size:30px;min-height:70px;background:#e5dcff}.memory.done{background:#d1ebdf}.memorygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.folder{margin:20px 0 24px;padding:16px;background:#ffffffb8;border:2px solid #fff;border-radius:24px;box-shadow:0 6px 18px #55466b0b}.folderhead{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;margin:0 0 10px;padding:4px 2px;color:#51427f}.folderhead,.folderhead span{color:#30234f!important}.folderhead .foldericon{font-size:27px;color:#30234f!important}.folder .grid{margin-top:8px}.folder .tile{min-height:96px}
-
-.vertical-op{width:180px;margin:18px auto 24px;padding:8px 18px;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;color:#30234f}
-.op-num{display:flex;justify-content:flex-end;gap:14px;min-height:44px}.op-num span{width:22px;text-align:left}.op-line{border-top:3px solid #30234f;margin:5px 0}.op-answer{min-height:48px;color:#9a91b5}
-.answer-input{display:block;width:100%;max-width:260px;margin:8px auto 18px;padding:14px;border:2px solid #c9c1e6;border-radius:14px;background:white;font:inherit;font-size:24px;text-align:center;color:#302d49}
-#workpad{display:block;width:100%;height:220px;background:repeating-linear-gradient(to bottom,#fff 0,#fff 35px,#e6e1f1 36px);border:2px solid #d6cfea;border-radius:14px;touch-action:none}
-.opt{min-height:62px;font-size:21px;padding:17px 18px;border:2px solid #e8e1f4;text-align:center}.opt:active{background:#e5dcff}
-</style></head><body><main id="app"></main><script>
-const easy=[["La Lia té un gat blanc. El gat dorm dins d’una caixa.", "De quin color és el gat?", "Blanc", "Negre", "Groc", "On dorm el gat?", "Dins d’una caixa", "Al jardí", "Al sofà"], ["En Pol porta una pera a l’escola. Se la menja al pati.", "Quina fruita porta?", "Una pera", "Una poma", "Un plàtan", "Quan se la menja?", "Al pati", "A casa", "A la nit"], ["La Mei té tres globus. Un globus és verd i els altres dos són grocs.", "Quants globus té la Mei?", "Tres", "Dos", "Quatre", "De quin color és un dels globus?", "Verd", "Blau", "Lila"], ["En Jan va al parc amb el seu avi. Hi juguen a pilota.", "Amb qui va al parc?", "Amb l’avi", "Amb la mestra", "Amb la cosina", "A què juguen?", "A pilota", "A cartes", "A fet i amagar"], ["La Rita obre la finestra. Fa fred i es posa un jersei.", "Què es posa la Rita?", "Un jersei", "Un barret", "Unes sandàlies", "Quin temps fa?", "Fred", "Calor", "Vent fort"], ["En Biel té dos peixos. Els peixos neden en una peixera.", "Quants peixos té en Biel?", "Dos", "Un", "Cinc", "On neden?", "En una peixera", "En un riu", "En una piscina"], ["La Núria pinta un sol de color taronja. Després renta el pinzell.", "Què pinta?", "Un sol", "Una casa", "Un arbre", "Què renta després?", "El pinzell", "La taula", "La samarreta"], ["En Leo busca el seu conte. El troba sota el coixí.", "On és el conte?", "Sota el coixí", "Dins la motxilla", "Al pati", "Què buscava en Leo?", "Un conte", "Una pilota", "Una sabata"], ["La Jana posa aigua al plat del gos. El gos té set i beu.", "Què posa la Jana al plat?", "Aigua", "Llet", "Pa", "Per què beu el gos?", "Té set", "Té son", "Té fred"], ["En Max va amb autobús a l’escola. Avui porta una motxilla vermella.", "Com va a l’escola?", "Amb autobús", "Amb tren", "Amb bicicleta", "De quin color és la motxilla?", "Vermella", "Verda", "Blava"], ["La Berta fa una torre amb sis peces. La torre cau i la torna a fer.", "Quantes peces fa servir?", "Sis", "Cinc", "Set", "Què fa quan cau la torre?", "La torna a fer", "Se’n va a dormir", "La pinta"], ["En Pau veu un ànec al llac. L’ànec neda a prop d’una roca.", "Quin animal veu en Pau?", "Un ànec", "Un gos", "Un conill", "On neda l’ànec?", "Al llac", "Al mar", "A la banyera"], ["La Iu té unes botes. Plou i se les posa per sortir.", "Què es posa la Iu?", "Unes botes", "Unes ulleres", "Uns guants", "Quin temps fa?", "Plou", "Fa sol", "Neva"], ["En Nil ajuda a parar taula. Hi posa tres plats i tres gots.", "Quants plats hi posa?", "Tres", "Dos", "Quatre", "Què més hi posa?", "Tres gots", "Tres llibres", "Tres flors"], ["La Salma planta una flor al jardí. Cada dia hi posa aigua.", "On planta la flor?", "Al jardí", "A l’escola", "Al balcó", "Què hi posa cada dia?", "Aigua", "Sal", "Sorra"], ["En Roc fa un dibuix d’una lluna. El penja a la paret de l’habitació.", "Què dibuixa en Roc?", "Una lluna", "Un núvol", "Una estrella", "On penja el dibuix?", "A la paret", "A la porta del carrer", "A la nevera"], ["La Cora menja pa amb formatge. Després beu un got d’aigua.", "Què menja la Cora?", "Pa amb formatge", "Pa amb mel", "Arròs", "Què beu?", "Aigua", "Suc", "Llet"], ["En Teo juga amb un estel. Fa vent i l’estel vola molt amunt.", "Què fa volar l’estel?", "El vent", "La pluja", "La neu", "Què fa l’estel?", "Vola amunt", "S’enfonsa", "Dorm"], ["La Lia té son. Es posa el pijama i se’n va al llit.", "Com se sent la Lia?", "Té son", "Té gana", "Té fred", "Què es posa?", "El pijama", "El banyador", "El davantal"], ["En Jan troba una closca a la sorra. La guarda dins d’una galleda.", "Què troba en Jan?", "Una closca", "Una clau", "Una moneda", "On la guarda?", "En una galleda", "En una capsa", "En una butxaca"], ["La Mei fa un pastís amb la mare. Hi posen maduixes a sobre.", "Amb qui fa el pastís?", "Amb la mare", "Amb l’avi", "Amb la mestra", "Què hi posen a sobre?", "Maduixes", "Pomes", "Nous"], ["En Pol té una pilota groga. La pilota roda fins a la porta.", "De quin color és la pilota?", "Groga", "Blava", "Verda", "Fins on roda?", "Fins a la porta", "Fins al pati", "Fins al riu"], ["La Rita llegeix un conte al llit. Quan acaba, apaga el llum.", "On llegeix?", "Al llit", "Al parc", "A la botiga", "Què fa quan acaba?", "Apaga el llum", "Obre la porta", "Surt a córrer"], ["En Biel va a la biblioteca. Hi tria un llibre de dinosaures.", "On va en Biel?", "A la biblioteca", "Al mercat", "A la piscina", "De què és el llibre?", "De dinosaures", "De cuina", "De pirates"], ["La Jana renta una poma. Després la talla a trossos.", "Què renta la Jana?", "Una poma", "Una pera", "Un tomàquet", "Què fa després?", "La talla", "La planta", "La llença"]], hard=[["La Júlia va portar una capsa de galetes a l’escola. A l’hora del pati en va repartir una a cada amic. Quan va tornar a classe, la capsa era buida.", "Per què era buida la capsa?", "Havia repartit les galetes", "Havia perdut la capsa", "Les havia deixat a casa", "Què va fer abans de tornar a classe?", "Va repartir galetes", "Va comprar pa", "Va llegir un conte"], ["En Martí volia anar amb bicicleta. El cel es va enfosquir i va sentir un tro. Va decidir quedar-se a casa i llegir.", "Què va fer canviar de plans en Martí?", "El temps", "La bicicleta trencada", "Una visita", "Què va decidir fer?", "Llegir a casa", "Anar a la platja", "Sortir a córrer"], ["La Nora va plantar una llavor en un test. Cada matí hi posava aigua. Una setmana després hi va sortir una fulla verda.", "Què va aparèixer al cap d’una setmana?", "Una fulla verda", "Una flor vermella", "Una papallona", "Què feia la Nora cada matí?", "Regava el test", "Canviava el test", "Tallava la fulla"], ["En Biel va arribar a la biblioteca amb dos llibres. Els va tornar i en va agafar un de nou sobre dinosaures.", "Quin llibre va agafar?", "Un de dinosaures", "Un de cuina", "Un de pirates", "Quants llibres va tornar?", "Dos", "Un", "Tres"], ["La Clara va preparar una festa sorpresa per a la seva germana. Quan va sentir la porta, va apagar el llum i va fer silenci.", "Per què va fer silenci?", "Volia sorprendre la germana", "Tenia son", "Volia llegir", "Què va fer quan va sentir la porta?", "Va apagar el llum", "Va obrir la finestra", "Va sortir al carrer"], ["En Roc va sortir de casa amb una bossa de pomes. Pel camí, una poma va caure a terra. La va recollir i la va rentar en arribar.", "Què va fer abans de rentar la poma?", "La va recollir", "Se la va menjar", "Va comprar pa", "Per què és probable que la rentés?", "Havia caigut a terra", "Era massa grossa", "Era verda"], ["La Mar va mirar el rellotge. Faltaven cinc minuts perquè sortís el tren. Va caminar de pressa fins a l’andana i hi va arribar just a temps.", "Per què caminava de pressa?", "No volia perdre el tren", "Volia fer esport", "Tenia fred", "On va arribar?", "A l’andana", "A la biblioteca", "Al mercat"], ["En Pau va trobar un ocell amb una ala ferida. El va deixar en una capsa amb forats i va avisar un adult.", "Per què la capsa tenia forats?", "Perquè l’ocell pogués respirar", "Perquè s’escapés de seguida", "Perquè hi entrés aigua", "A qui va avisar?", "Un adult", "Un company de classe", "Un veterinari del zoo"], ["La Ivet va preparar l’esmorzar. Va posar dues llesques al plat, però quan va tornar de la cuina només n’hi havia una. El gat s’empassava alguna cosa.", "Què és probable que hagués passat?", "El gat havia agafat una llesca", "La Ivet havia menjat les dues llesques", "El plat s’havia trencat", "Quantes llesques havia posat al plat?", "Dues", "Una", "Tres"], ["En Lluc va dur un impermeable a la motxilla. Al migdia va començar a ploure. Quan va sortir de l’escola, se’l va posar.", "Per què se’l va posar?", "Per no mullar-se", "Per anar a dormir", "Per jugar a pilota", "On havia guardat l’impermeable?", "A la motxilla", "A la cuina", "Al pati"], ["La Salma va llegir les instruccions abans de construir el puzle. Primer va separar les peces de les vores i després va buscar les del mig.", "Quines peces va separar primer?", "Les de les vores", "Les del mig", "Les que faltaven", "Què va llegir abans de començar?", "Les instruccions", "Una carta", "Un poema"], ["En Nil i la Berta van anar al bosc. Van sentir un soroll entre les fulles i van veure un esquirol que s’enfilava a un arbre.", "Quin animal van veure?", "Un esquirol", "Un conill", "Una guineu", "D’on venia el soroll?", "D’entre les fulles", "Del riu", "D’una cova"], ["La Nora havia promès regar les plantes de la veïna. Quan va arribar, la terra era seca. Va omplir la regadora i va començar a regar.", "Què indica que les plantes necessitaven aigua?", "La terra era seca", "Les fulles eren verdes", "Hi havia una regadora", "De qui eren les plantes?", "De la veïna", "De la Nora", "De la mestra"], ["En Jan va fer una llista abans d’anar al mercat. Hi va escriure pa, ous i tomàquets. A la tornada va comprovar que ho havia comprat tot.", "Per què va fer una llista?", "Per recordar què havia de comprar", "Per dibuixar el mercat", "Per escriure un conte", "Què hi havia a la llista?", "Pa, ous i tomàquets", "Pa, pomes i arròs", "Ous, peix i llet"], ["La Laia va entrar a la sala de puntetes. El seu germà petit dormia al bressol. Va deixar el llibre a la taula sense fer soroll.", "Per què entrava de puntetes?", "Per no despertar el germà", "Perquè tenia mal al peu", "Perquè buscava una joguina", "On dormia el germà?", "Al bressol", "Al sofà", "A la cadira"], ["En Teo va construir un vaixell de paper. El va posar en un bassal, però al cap d’una estona el paper es va mullar i el vaixell es va enfonsar.", "Per què es va enfonsar?", "El paper es va mullar", "El vaixell era de fusta", "Va començar a nevar", "On el va posar?", "En un bassal", "Al mar", "En una capsa"], ["La Mia va preparar una motxilla per anar d’excursió. Hi va posar aigua, fruita i una gorra. Abans de sortir, es va cordar bé les sabates.", "Què va fer abans de sortir?", "Es va cordar les sabates", "Va tornar a dormir", "Va rentar la motxilla", "Què va posar a la motxilla?", "Aigua, fruita i una gorra", "Llibres i llapis", "Una manta i un coixí"], ["En Roc va visitar un museu. A la primera sala hi havia quadres. A la segona, unes escultures de pedra. Va fer un dibuix d’una escultura.", "Què va dibuixar?", "Una escultura", "Un quadre", "Una muntanya", "Què hi havia a la primera sala?", "Quadres", "Escultures", "Animals"], ["La Cora va deixar un glaçó en un plat al sol. Al cap d’una estona, el glaçó havia desaparegut i al plat hi havia aigua.", "Què li va passar al glaçó?", "Es va fondre", "Es va trencar en pedres", "Es va convertir en neu", "On era el plat?", "Al sol", "Dins la nevera", "Al congelador"], ["En Max va arribar a casa i va penjar la jaqueta. Després va rentar-se les mans i va ajudar a preparar el sopar.", "Què va fer després de penjar la jaqueta?", "Es va rentar les mans", "Va sortir a jugar", "Va anar a dormir", "En quin àpat va ajudar?", "El sopar", "L’esmorzar", "El dinar"], ["La Rita va veure un cartell que deia que la piscina tancava a les sis. Eren dos quarts de sis i va decidir tornar-hi l’endemà.", "Per què potser va decidir tornar-hi l’endemà?", "Quedava poc temps", "La piscina era oberta tot el dia", "No sabia nedar", "A quina hora tancava la piscina?", "A les sis", "A les cinc", "A les set"], ["En Biel va fer un dibuix amb llapis. Es va equivocar en una línia, la va esborrar i la va tornar a fer amb cura.", "Què va fer quan es va equivocar?", "Va esborrar la línia", "Va estripar el paper", "Va deixar el dibuix", "Amb què dibuixava?", "Amb llapis", "Amb pintura", "Amb retoladors"], ["La Jana i en Pol van compartir una coca. La van tallar en quatre trossos iguals. Cadascú en va menjar un i van guardar la resta.", "Quants trossos van guardar?", "Dos", "Un", "Quatre", "Com eren els trossos?", "Iguals", "De colors diferents", "Un de molt gran"], ["La Núria va veure fum a la cuina. Va avisar el pare, que havia deixat una torrada massa estona a la torradora.", "Què havia provocat el fum?", "Una torrada massa feta", "Una finestra oberta", "Una olla d’aigua", "A qui va avisar la Núria?", "Al pare", "A la mestra", "A la veïna"], ["En Leo volia llegir al jardí, però les cadires eren mullades. Va agafar un drap, les va eixugar i després es va asseure.", "Per què va agafar un drap?", "Per eixugar les cadires", "Per embolicar el llibre", "Per tapar una planta", "Què volia fer al jardí?", "Llegir", "Dormir", "Pintar"], ["La Mia va rebre una carta del seu cosí. Ell li explicava que havia visitat una cova i havia vist estalactites. La Mia li va escriure una resposta.", "Què havia visitat el cosí?", "Una cova", "Un castell", "Un museu", "Què va fer la Mia?", "Va escriure una resposta", "Va anar a la cova", "Va fer una excursió"], ["En Pau va posar les sabates brutes a l’entrada. La seva germana li va demanar que les deixés al balcó perquè no embrutessin el passadís.", "Per què volia que les deixés al balcó?", "Per no embrutar el passadís", "Perquè s’havien trencat", "Perquè volia posar-se-les", "On les havia posat en Pau?", "A l’entrada", "Al balcó", "A l’habitació"], ["La Berta va llegir que l’exposició obria a les deu. Va arribar a dos quarts de deu i va esperar davant de la porta.", "Per què va esperar?", "Encara no havia obert", "L’exposició ja havia acabat", "Havia perdut l’entrada", "A quina hora obria?", "A les deu", "A dos quarts de deu", "A les onze"]], spellEasy=[["Completa: _at (animal que miola)", "g", "c", "p"], ["Completa: ca_a (on vivim)", "s", "t", "p"], ["Quina paraula està ben escrita?", "lluna", "luna", "yuna"], ["Completa: pa_ (menjar)", "n", "t", "s"], ["Completa: so_ (astres)", "l", "m", "p"], ["Completa: _una (satèl·lit de la Terra)", "ll", "l", "ny"], ["Completa: _it (moble per dormir)", "ll", "l", "ny"], ["Completa: pe__ (animal que neda)", "ix", "ig", "ny"], ["Completa: pi_ota (per jugar)", "l", "r", "t"], ["Completa: ga__ina (ocell de granja)", "ll", "l", "ny"], ["Quina paraula està ben escrita?", "mà", "má", "ma"], ["Completa: llapi_ (serveix per escriure)", "s", "ç", "z"], ["Completa: ca__er (per on caminem)", "rr", "r", "ss"], ["Completa: ba__era (lloc per rentar-se)", "ny", "ll", "rr"], ["Completa: mo__anya (relleu alt)", "nt", "mp", "nd"], ["Quina paraula està ben escrita?", "poma", "pumma", "pome"], ["Completa: nú_ol (al cel)", "v", "b", "p"], ["Completa: cu__era (eina per menjar sopa)", "ll", "l", "ny"], ["Completa: _ebra (animal ratllat)", "z", "s", "c"], ["Completa: _aula (moble per menjar)", "t", "d", "p"], ["Completa: a_nec (animal que neda)", "d", "t", "p"], ["Quina paraula està ben escrita?", "escola", "escolla", "esqola"], ["Completa: es_tel (vola amb el vent)", "t", "d", "p"], ["Completa: co_nill (animal amb orelles llargues)", "n", "m", "l"]], spellHard=[["Completa: munta__a", "ny", "ll", "tx"], ["Completa: ca__era (camí per córrer)", "rr", "r", "ss"], ["Completa: pa__allona", "p", "b", "v"], ["Completa: pa__adís (lloc de pas d’una casa)", "ss", "s", "rr"], ["Completa: co__í (de la família)", "s", "ss", "z"], ["Completa: sa__ata", "b", "v", "p"], ["Completa: __ocolata", "x", "tx", "ig"], ["Completa: abe__a (insecte que fa mel)", "ll", "ny", "l"], ["Completa: __itarra (instrument)", "gu", "g", "qu"], ["Completa: __ilo (mesura de pes)", "qu", "c", "gu"], ["Completa: pla__a (lloc del poble)", "ç", "ss", "s"], ["Completa: passa__ (viatge en vaixell)", "tge", "je", "ge"], ["Completa: me__e (professional de salut)", "tg", "tx", "ig"], ["Completa: co__e (vehicle)", "tx", "ig", "ix"], ["Completa: pei__ (animal marí)", "x", "tx", "ig"], ["Completa: ba__ (lloc per seure)", "nc", "ng", "mp"], ["Completa: ca__ (de la ciutat)", "rrer", "rer", "rre"], ["Completa: di__abte", "ss", "s", "ç"], ["Completa: gui__ (material per escriure a la pissarra)", "x", "tx", "ig"], ["Completa: fo__ (llum que crema)", "c", "g", "k"], ["Completa: ve__ada (ocasió)", "g", "j", "x"], ["Completa: __ardí", "j", "g", "tx"], ["Completa: __irafa", "g", "j", "gu"], ["Completa: mà__na (per rentar roba)", "qui", "cu", "ki"], ["Completa: for__atge", "m", "n", "b"], ["Completa: tar__nja (fruita)", "o", "u", "a"], ["Completa: __ina (lloc per cuinar)", "cu", "qu", "ku"], ["Completa: ai__es (plural d’aigua)", "gü", "gu", "g"], ["Completa: re__la (per mesurar)", "g", "j", "gu"], ["Completa: pi__arra (per escriure)", "ss", "s", "ç"], ["Completa: despa__ (lloc de treball)", "tx", "ig", "ix"]];
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 4%,#fff0f5 0,transparent 26%),radial-gradient(circle at 95% 18%,#e9f4ff 0,transparent 24%),#fffaf2;color:#302d49;font:18px system-ui,-apple-system,sans-serif}
+main{max-width:840px;margin:auto;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+h1{font-size:clamp(28px,5vw,42px);margin:8px 0}
+h2{font-size:23px;line-height:1.35}
+p{line-height:1.55}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;padding:14px;background:white;touch-action:manipulation}
+button:focus-visible{outline:3px solid #6250a0}
+button:disabled{opacity:.75}
+.hero{background:linear-gradient(135deg,#e9e0ff 0%,#f8e4f2 55%,#e0f2ff 100%);border:2px solid #fff;border-radius:28px;padding:24px;box-shadow:0 8px 22px #8e79b51c}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row button{flex:1;border:2px solid #f0eafa;box-shadow:0 3px 10px #55466b0b}
+.row button.active{border:2px solid #7964c4}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{min-height:105px;text-align:left;font-weight:700;border:2px solid #ffffffa8;box-shadow:0 5px 14px #55466b12;transition:transform .15s ease,box-shadow .15s ease}
+.tile:active{transform:scale(.98)}
+.emoji{font-size:32px;display:block;margin-bottom:6px}
+.panel{background:#fff;border:2px solid #f1eafa;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #55466b0d}
+.primary{background:#6150a1;color:white;font-weight:650}
+.opt{display:block;width:100%;min-height:60px;font-size:19px;padding:15px 18px;border:2px solid #e8e1f4;text-align:left;background:#f7f4fc;margin:10px 0}
+.opt:active{background:#e5dcff}
+.opt-letter{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#6150a1;color:#fff;font-size:15px;font-weight:700;margin-right:10px}
+.muted{color:#625e72;font-size:15px}
+.track{height:10px;background:#e5dfef;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:#7964c4;transition:width .25s ease}
+.story{background:#fff3da;border-radius:16px;padding:18px;line-height:1.75;font-size:20px;border-left:5px solid #e5b869}
+.feedback{background:#e1f3e7;padding:14px;border-radius:12px;margin:14px 0;font-weight:500}
+.feedback.err{background:#fdeaea}
+.active{outline:3px solid #6150a1;background:#e5dcff}
+.stat{display:flex;justify-content:space-between;gap:10px;margin:12px 0;align-items:center}
+.back{background:transparent;color:#6150a1;padding:8px 0;font-weight:600}
+.history{border-bottom:1px solid #ddd;padding:10px}
+.memory{font-size:30px;min-height:70px;background:#e5dcff}
+.memory.done{background:#d1ebdf}
+.memorygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.folder{margin:20px 0 24px;padding:16px;background:#ffffffb8;border:2px solid #fff;border-radius:24px;box-shadow:0 6px 18px #55466b0b}
+.folderhead{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;margin:0 0 10px;padding:4px 2px;color:#30234f}
+.folderhead .foldericon{font-size:27px}
+.folder .grid{margin-top:8px}
+.folder .tile{min-height:96px}
+.badge{display:inline-block;background:#efe9ff;color:#51427f;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.vertical-op{width:200px;margin:16px auto 18px;padding:10px 20px;font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;color:#30234f;background:#faf8ff;border-radius:16px;border:2px solid #ebe4fa}
+.op-num{display:flex;justify-content:flex-end;gap:14px;min-height:46px}
+.op-num span{width:26px;text-align:left;color:#6150a1}
+.op-line{border-top:3px solid #30234f;margin:6px 0}
+.op-answer{min-height:48px;color:#9a91b5}
+.answer-input{display:block;width:100%;max-width:260px;margin:8px auto 16px;padding:14px;border:2px solid #c9c1e6;border-radius:14px;background:white;font:inherit;font-size:24px;text-align:center;color:#302d49}
+#workpad{display:block;width:100%;height:230px;background:repeating-linear-gradient(to bottom,#fff 0,#fff 35px,#e6e1f1 36px);border:2px solid #d6cfea;border-radius:14px;touch-action:none}
+.letter-bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.letter-btn{min-width:52px;height:52px;font-size:24px;font-weight:800;background:#efe9ff;border:2px solid #c7b8ee;border-radius:14px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;padding:0 12px}
+.word-slot{min-height:60px;border:2px dashed #9d8cd4;border-radius:16px;background:#faf8ff;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;margin:12px 0;font-size:26px;font-weight:800;letter-spacing:2px;color:#30234f;text-transform:uppercase}
+.order-item{display:flex;justify-content:space-between;align-items:center;background:#f7f4fc;border:2px solid #e8e1f4;border-radius:14px;padding:12px 14px;margin:8px 0;text-align:left;width:100%;font-size:18px}
+.order-num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;background:#6150a1;color:#fff;font-weight:700;margin-right:10px;font-size:15px}
+.compare-box{background:#eef7ff;border:2px solid #c7e0fb;border-radius:16px;padding:14px;margin:14px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
 const root=document.querySelector('#app'), names=['Daniela','Aday','Convidat'];
+const profileHints={
+  'Daniela':'2n de primària · portant-ne, textos més llargs i ortografia completa',
+  'Aday':'I5 / nivell 1r · sumes i restes senzilles, frases curtes i vocabulari base',
+  'Convidat':'Nivell mixt per provar totes les activitats'
+};
 const cats=['Comprensió lectora','Fluïdesa lectora','Ortografia','Sumes i restes','Multiplicacions','Problemes','Joc de memòria','Missió sorpresa'];
-const icons=['📚','⏱️','✏️','➕','🌟','🧩','🃏','🗺️'], colors=['#d1ebdf','#dce9ff','#ffe2c9','#f6dce7','#e7dcff','#ffedba','#d1ebdf','#ffedba'];
-let db={},used={},persistent=true;
-try{db=JSON.parse(localStorage.getItem('aprenem-v1')||'{}')||{};used=JSON.parse(localStorage.getItem('aprenem-used-v2')||'{}')||{}}catch(e){persistent=false}
-names.forEach(n=>{if(!Array.isArray(db[n]))db[n]=[];if(!used[n])used[n]={}});
-function save(){try{localStorage.setItem('aprenem-v1',JSON.stringify(db));localStorage.setItem('aprenem-used-v2',JSON.stringify(used))}catch(e){persistent=false;alert('No s’ha pogut desar el progrés en aquest dispositiu.')}}
-let who=names[0],cat=0,qs=[],idx=0,score=0,tries=0,answered=false,clock=null,started=0,readText='',readWords=0,readSec=0,page='home';
+const icons=['📚','⏱️','✏️','➕','🌟','🧩','🃏','🗺️'];
+const colors=['#d1ebdf','#dce9ff','#ffe2c9','#f6dce7','#e7dcff','#ffedba','#d1ebdf','#ffedba'];
+
+/* ==================== BANCS DE COMPRENSIÓ I LECTURA ==================== */
+const compEasy=[
+  {
+    type:'Narratiu',
+    story:'La Lia té un gat blanc molt juganer que es diu Neu. Cada matí, quan sona el despertador, en Neu salta al llit i fa un miol suau. Després va a la cuina perquè la Lia li posa aigua fresca i una mica de menjar. Quan acaba, el gat s’amaga dins d’una caixa de cartró al costat de la finestra per prendre el sol i dormir.',
+    questions:[
+      {kind:'mcq',label:'Pregunta literal',text:'On dorm en Neu després de menjar?',opts:['Dins d’una caixa de cartró','Sota el llit de la Lia','Al jardí de darrere','Al sofà de la sala'],why:'El text diu que s’amaga dins d’una caixa de cartró.'},
+      {kind:'mcq',label:'Pregunta inferencial',text:'Per què creus que en Neu fa un miol quan la Lia es desperta?',opts:['Perquè vol atenció i esmorzar','Perquè té por del sol','Perquè vol sortir al carrer sol','Perquè vol anar a l’escola'],why:'Després de miolar, va a la cuina a menjar i beure.'},
+      {kind:'mcq',label:'Idea principal',text:'De què tracta aquest text?',opts:['De com és el matí del gat Neu amb la Lia','De com es fa una caixa de cartró','Dels diferents colors dels gats','De com funciona un despertador'],why:'Explica la rutina del matí del gat.'}
+    ]
+  },
+  {
+    type:'Informatiu',
+    story:'Les abelles són insectes molt petits però molt importants per a la natura. Volen de flor en flor buscant nèctar per fabricar mel. Mentre mengen, el pol·len de les flors s’enganxa a les seves potes i el porten a altres plantes. Així ajuden que creixin noves fruites i flors als camps i jardins.',
+    questions:[
+      {kind:'mcq',label:'Pregunta literal',text:'Què fan les abelles amb el nèctar?',opts:['Fabriquen mel','Fan neu','Dibuixen flors','Curen arbres'],why:'Busquen nèctar per fabricar mel.'},
+      {kind:'mcq',label:'Vocabulari pel context',text:'Què vol dir que el pol·len «s’enganxa» a les potes?',opts:['Que hi queda aferrat','Que s’escapa corrent','Que es trenca','Que es converteix en aigua'],why:'El pol·len es queda aferrat a les potes fins arribar a una altra flor.'}
+    ]
+  },
+  {
+    type:'Descripció',
+    story:'En Jan va al parc amb el seu avi tots els dissabtes. Al parc hi ha un tobogan blau molt alt, tres gronxadors de fusta i un estany amb ànecs. Primer juguen a pilota a la gespa i després s’asseuen en un banc a menjar una pera ben dolça.',
+    questions:[
+      {kind:'order',label:'Ordena els fets',text:'Toca les frases en l’ordre en què passen al text:',items:['Van al parc el dissabte','Juguen a pilota a la gespa','S’asseuen a menjar una pera']},
+      {kind:'mcq',label:'Pregunta literal',text:'Què hi ha a l’estany del parc?',opts:['Ànecs','Peixos gegants','Tortugues','Granotes verdes'],why:'Al text diu que hi ha un estany amb ànecs.'}
+    ]
+  },
+  {
+    type:'Petit misteri',
+    story:'La Jana va deixar una galeta de xocolata sobre la taula de la cuina i va sortir al pati a buscar la seva jaqueta. Quan va tornar al cap de dos minuts, el plat era buit! A terra hi havia unes petjades petites de fang i el gosset Tobies estava llepant-se el morro sota la cadira.',
+    questions:[
+      {kind:'mcq',label:'Deducció',text:'Qui s’ha menjat la galeta?',opts:['El gosset Tobies','La Jana','Un ocell blau','El veí'],why:'Les petjades i en Tobies llepant-se el morro són la pista.'},
+      {kind:'mcq',label:'Pregunta literal',text:'On era en Tobies quan va tornar la Jana?',opts:['Sota la cadira','Dins la banyera','Al jardí','A l’habitació'],why:'Estava sota la cadira llepant-se el morro.'}
+    ]
+  }
+];
+
+const compHard=[
+  {
+    type:'Narratiu',
+    story:'La Júlia va decidir preparar un picnic sorpresa per a l’aniversari de la seva mare. Al matí, mentre la mare era a comprar, la Júlia i el seu pare van estendre una manta de quadres al menjador perquè a fora el cel s’havia enfosquit i bufava un vent fort. Van posar entrepans de formatge, maduixes fresques i suc de taronja en una cistella de vímet. Quan la mare va obrir la porta i va sentir la música, es va posar a riure emocionada: «És el millor picnic d’hivern que he fet mai!»',
+    questions:[
+      {kind:'mcq',label:'Pregunta inferencial',text:'Per què van fer el picnic al menjador i no al jardí?',opts:['Perquè semblava que havia de ploure i feia vent','Perquè no tenien manta','Perquè el jardí estava tancat','Perquè la mare no volia sortir mai'],why:'El cel s’havia enfosquit i bufava vent fort.'},
+      {kind:'mcq',label:'Idea principal',text:'Quina és la idea principal d’aquesta història?',opts:['Una sorpresa d’aniversari preparada en família a casa','Com cultivar maduixes fresques','Les normes per fer música al menjador','Per què fa vent a l’hivern'],why:'Tota la història gira entorn del picnic sorpresa per a la mare.'},
+      {kind:'order',label:'Ordena els fets',text:'Ordena el que passa a la història:',items:['La mare marxa a comprar','Estenen la manta al menjador','Posen el menjar a la cistella','La mare torna i s’emociona']}
+    ]
+  },
+  {
+    type:'Informatiu',
+    story:'El camaleó és un rèptil molt curiós que viu sobretot en zones càlides i amb arbres. Molta gent creu que canvia de color només per amagar-se dels depredadors, però en realitat també ho fa per mostrar si té por, si està enfadat o per regular la temperatura del seu cos. A més, els seus ulls poden moure’s de manera independent: pot mirar cap endavant amb un ull i cap enrere amb l’altre al mateix temps!',
+    questions:[
+      {kind:'mcq',label:'Deducció',text:'Quin avantatge li dona poder moure els ulls per separat?',opts:['Pot vigilar el perill i buscar menjar alhora','Pot dormir millor a la nit','Pot nedar més de pressa','Pot canviar la forma de la cua'],why:'Vigilar dues direccions alhora l’ajuda a caçar i protegir-se.'},
+      {kind:'mcq',label:'Vocabulari pel context',text:'Què significa «depredadors» dins del text?',opts:['Animals que el volen caçar','Flors del seu color preferit','Tipus de fulles que menja','Rèptils que li fan companyia'],why:'El text diu que s’amaga dels depredadors.'},
+      {kind:'mcq',label:'Pregunta literal',text:'Per què més canvia de color el camaleó a banda d’amagar-se?',opts:['Per expressar emocions i regular la temperatura','Per avisar que plourà','Per nedar més ràpid','Per cridar altres rèptils a jugar'],why:'Ho fa també per mostrar emocions i regular la temperatura corporal.'}
+    ]
+  },
+  {
+    type:'Petit misteri',
+    story:'Dilluns al matí, la bibliotecària va notar que el llibre més antic de la sala, «El mapa de les estrelles», havia desaparegut del prestatge. Ningú no havia forçat la porta, però sobre la taula del racó de lectura hi havia unes ulleres rodones, un marcador verd i una nota que deia: «Ho necessito per acabar el meu treball de ciències. Torno abans del pati!». Quan va sonar la timbre, l’avió de paper d’en Nil va caure al costat de les ulleres... i en Nil no duia posades les seves ulleres rodones!',
+    questions:[
+      {kind:'mcq',label:'Deducció / Misteri',text:'Qui va agafar el llibre de la biblioteca?',opts:['En Nil','La bibliotecària','El conserge','La professora de música'],why:'En Nil no portava les seves ulleres rodones i hi havia unes ulleres rodones a la taula.'},
+      {kind:'mcq',label:'Pregunta inferencial',text:'Com sabem que qui el va agafar no el volia robar per sempre?',opts:['Va deixar una nota dient que el tornaria','Va tancar la biblioteca amb clau','Va deixar el llibre al carrer','No li agradava llegir'],why:'La nota explicava que el tornava abans del pati.'},
+      {kind:'mcq',label:'Vocabulari pel context',text:'Què és un «marcador» en aquest context?',opts:['Un objecte per assenyalar la pàgina d’un llibre','Una pissarra de l’escola','Un rellotge de paret','Un llapis de colors'],why:'Està a la taula del racó de lectura juntament amb el llibre.'}
+    ]
+  },
+  {
+    type:'Descripció',
+    story:'El far de la punta del nord s’alça sobre un penya-segat rocós davant del mar. Té la torre pintada amb franges blanques i vermelles perquè els mariners el vegin clarament fins i tot els dies de boira espessa. Quan es fa fosc, una gran bombeta gira lentament a dalt de tot i envia un feix de llum daurat que es veu des de molt lluny.',
+    questions:[
+      {kind:'mcq',label:'Pregunta inferencial',text:'Per què és important que les franges siguin blanques i vermelles?',opts:['Perquè destaquin bé encara que hi hagi boira','Perquè agraden als ocells marins','Perquè així el far no es mulla','Perquè la pintura és més barata'],why:'Així els mariners el poden veure clarament.'},
+      {kind:'mcq',label:'Idea principal',text:'Quina funció principal té el far?',opts:['Guiar i avisar els vaixells i mariners','Fer de casa per a tots els peixos','Mesurar la temperatura de l’aigua','Guardar menjar d’hivern'],why:'Guia els mariners tant de dia amb les franges com de nit amb la llum.'}
+    ]
+  }
+];
+
+const readEasy=[
+  'La Clara i en Pol han anat d’excursió al bosc amb la seva classe. Quan han arribat, la mestra els ha explicat que cal escoltar els sons de la natura en silenci. Primer han sentit un ocell que cantava dalt d’un pi molt alt. Després han descobert un petit rierol d’aigua fresca que baixava entre pedres grises. Al costat del camí hi havia fulles grogues, pinyes seques i una formiga que portava una molla de pa. A l’hora de dinar s’han assegut en una clariana plena de sol, han menjat l’entrepà i han recollit tota la brossa perquè el bosc continuï net i bonic.',
+  'En Biel té una bicicleta nova de color blau. Al principi li costava molt mantenir l’equilibri i havia de posar els peus a terra cada pocs metres. El seu avi el va acompanyar al parc i li va dir: «Mira sempre endavant i no miris les rodes». En Biel ho va provar tres vegades fins que, de sobte, va començar a pedalar sol sense ajuda! Es va posar tan content que va fer dues voltes senceres a la plaça i després va berenar una poma amb el seu avi.'
+];
+
+const readHard=[
+  'El dissabte al matí, la Nora i el seu germà gran van preparar el taller de cuina a casa. Tenien decidit fer un pastís de xocolata i nous per celebrar que havia arribat la tardor. Primer van pesar la farina, el sucre i el cacau amb la bàscula de la cuina. Després van trencar els ous dins d’un bol gran i els van barrejar amb la llet fins que no va quedar ni un sol grumoll. Mentre el pastís es coïa al forn, tota la casa es va omplir d’una olor boníssima i acollidora. Quan el van treure i el van deixar refredar, el van decorar amb sucre de llustre i uns quants fruits secs per sobre. Al berenar, els seus avis van repetir tros perquè deien que era el pastís més esponjós que havien tastat.',
+  'Fa molt de temps, els mariners que viatjaven per l’oceà no tenien ordinadors ni mapes digitals per saber on anaven. Per orientar-se de dia miraven la posició del sol i els núvols, i a la nit observaven atentament les estrelles, especialment l’Estrella Polar, que sempre assenyala el nord. També feien servir una brúixola amb una agulla imantada que es movia suaument dins d’una capsa de vidre. A vegades el viatge durava mesos sencers i havien de ser molt valents quan arribaven les tempestes. Tot i les dificultats, gràcies a la seva paciència i als seus coneixements, descobrien illes llunyanes i compartien històries fascinants quan tornaven al port.'
+];
+
+/* ==================== BANCS D'ORTOGRAFIA VARIATS ==================== */
+const spellBankEasy=[
+  {kind:'mcq',label:'Completa la frase',text:'Quan plou al carrer, agafo el meu ___.',opts:['paraigua','paragua','paraigüa','pareigua'],why:'S’escriu «paraigua».'},
+  {kind:'mcq',label:'Troba la paraula ben escrita',text:'Quina d’aquestes paraules està BEN escrita?',opts:['lluna','luna','llunna','yuna'],why:'S’escriu amb doble ela: «lluna».'},
+  {kind:'mcq',label:'Troba l’error',text:'Quina paraula d’aquesta llista té un ERROR?',opts:['poma · gós · sol · mà (→ gós)','poma · gos · sol · mà','poma · llit · sol · pa','casa · gat · mel · riu'],why:'«Gos» no porta accent!' },
+  {kind:'mcq',label:'Majúscules i apòstrofs',text:'Quina frase està ben escrita?',opts:['La Núria va a l’escola.','la núria va a l’escola.','La Núria va a la escola.','La núria va a lescola.'],why:'Noms propis i principi de frase amb majúscula, i «l’escola» apostrofat.'},
+  {kind:'mcq',label:'Completa el petit text',text:'«Avui el ___ dorm dins la caixa i beu ___ fresca.»',opts:['gat / aigua','gatt / aiga','cat / aigua','gat / agua'],why:'Correcte: «gat» i «aigua».'},
+  {kind:'mcq',label:'Dígrafs (ny, ll, rr)',text:'Completa: «A la granja hi ha una ___ blanca.»',opts:['gallina','galina','ganyina','gallinna'],why:'«Gallina» porta «ll».'},
+  {kind:'mcq',label:'Lletres oblidades',text:'Quina paraula està completa i ben escrita?',opts:['papallona','papalona','papallna','papalloa'],why:'«Papallona» s’escriu amb «ll».'},
+  {kind:'anagram',label:'Ordena les lletres',word:'POMA',hint:'Fruita vermella o verda molt dolça.'},
+  {kind:'anagram',label:'Ordena les lletres',word:'LLIT',hint:'Moble on dormim a la nit.'},
+  {kind:'anagram',label:'Ordena les lletres',word:'PEIX',hint:'Animal que viu i neda dins l’aigua.'},
+  {kind:'anagram',label:'Ordena les lletres',word:'GATS',hint:'Animals petits que miolen (en plural).'}
+];
+
+const spellBankHard=[
+  {kind:'mcq',label:'Completa la frase',text:'El meu germà toca la ___ cada tarda després de berenar.',opts:['guitarra','guitara','gitarra','guitarraa'],why:'Cal «gu» per sonar suau davant de «i» i doble «rr».'},
+  {kind:'mcq',label:'Troba l’error',text:'Quina frase té un ERROR d’ortografia?',opts:['El carrer de la ciutat es molt llarc.','Ahir vam anar a la platja.','La girafa és molt alta.','Escric la data a la pissarra.'],why:'S’escriu «és» (del verb ser) i «llarg» amb «g».'},
+  {kind:'mcq',label:'Accents i apòstrofs',text:'Tria l’opció correcta per completar: «El tren arriba a ___ de Barcelona.»',opts:['l’estació','la estació','l’estacio','lestació'],why:'Apostrofem «l’estació» i porta accent a la «ó».'},
+  {kind:'mcq',label:'Dígrafs (tg/tj, tx/ig)',text:'Quina paraula està BEN escrita?',opts:['platja','platga','platxa','plaja'],why:'Davant de «a» escrivim «tj» (platja).'},
+  {kind:'mcq',label:'Completa el petit text',text:'«Per fer el pastís necessitem ___, ous i una ___ de xocolata.»',opts:['farina / rajola','farinna / rajola','farena / ranjola','farina / raxola'],why:'Correcte: «farina» i «rajola».'},
+  {kind:'mcq',label:'Sons semblants (b/v, s/ss/ç)',text:'Quina paraula està BEN escrita?',opts:['passadís','pasadís','passadis','paçadís'],why:'Entre vocals sona sorda amb «ss» i porta accent a la «í».'},
+  {kind:'mcq',label:'Majúscules',text:'Quina oració fa un ús CORRECTE de les majúscules?',opts:['Dilluns aniré a visitar en Martí a Girona.','dilluns aniré a visitar en martí a girona.','Dilluns aniré a visitar En Martí a girona.','Dilluns aniré a visitar en Martí a girona.'],why:'Principi de frase, nom propi i nom de ciutat van en majúscula.'},
+  {kind:'anagram',label:'Ordena les lletres',word:'LIBRE',fixed:'LLIBRE',hint:'Objecte amb pàgines per llegir (falta una L? no, ordena-les!).',overrideLetters:['L','L','I','B','R','E']},
+  {kind:'anagram',label:'Ordena les lletres',word:'ARBRE',hint:'Planta gran amb tronc, branques i fulles.'},
+  {kind:'anagram',label:'Ordena les lletres',word:'CLAU',hint:'Serveix per obrir la porta de casa.'},
+  {kind:'anagram',label:'Ordena les lletres',word:'LLUNA',hint:'Brilla al cel de nit.'},
+  {kind:'anagram',label:'Ordena les lletres',word:'PLOMA',hint:'Cobreix el cos dels ocells.'}
+];
+
+/* ==================== ESTAT I PERSISTÈNCIA ==================== */
+let db={},used={},lastRead={},persistent=true;
+try{
+  db=JSON.parse(localStorage.getItem('aprenem-v1')||'{}')||{};
+  used=JSON.parse(localStorage.getItem('aprenem-used-v3')||'{}')||{};
+  lastRead=JSON.parse(localStorage.getItem('aprenem-read-v1')||'{}')||{};
+}catch(e){persistent=false}
+names.forEach(n=>{if(!Array.isArray(db[n]))db[n]=[];if(!used[n])used[n]={};if(!lastRead[n])lastRead[n]={}});
+function save(){
+  try{
+    localStorage.setItem('aprenem-v1',JSON.stringify(db));
+    localStorage.setItem('aprenem-used-v3',JSON.stringify(used));
+    localStorage.setItem('aprenem-read-v1',JSON.stringify(lastRead));
+  }catch(e){persistent=false}
+}
+
+let who=names[0],cat=0,qs=[],idx=0,score=0,tries=0,answered=false,clock=null,started=0,readText='',readIdx=0,readWords=0,readSec=0,page='home';
+let anagramPick=[], orderPick=[];
 const rand=n=>Math.floor(Math.random()*n);
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function pick(key,items,n){let seen=used[who][key]||[];let fresh=shuffle(items.map((v,i)=>i).filter(i=>!seen.includes(i)));let result=[];while(result.length<n&&items.length){if(!fresh.length){seen=[];fresh=shuffle(items.map((v,i)=>i).filter(i=>!result.includes(i)))}if(!fresh.length)break;let i=fresh.shift();result.push(i);seen.push(i)}used[who][key]=seen;save();return result.map(i=>items[i])}
+function pick(key,items,n){
+  let seen=used[who][key]||[];
+  let fresh=shuffle(items.map((v,i)=>i).filter(i=>!seen.includes(i)));
+  let result=[];
+  while(result.length<n&&items.length){
+    if(!fresh.length){seen=[];fresh=shuffle(items.map((v,i)=>i).filter(i=>!result.includes(i)))}
+    if(!fresh.length)break;
+    let i=fresh.shift();result.push(i);seen.push(i);
+  }
+  used[who][key]=seen;save();
+  return result.map(i=>items[i]);
+}
 function stop(){if(clock){clearInterval(clock);clock=null}}
 function btn(t,a,cl=''){return `<button class="${cl}" data-a="${a}">${t}</button>`}
-function home(){stop();page='home';const groups=[{title:'Llengua',emoji:'📚',ids:[0,1,2],hint:'Llegim, comprenem i escrivim millor'},{title:'Matemàtiques',emoji:'🔢',ids:[3,4,5],hint:'Pensem, calculem i resolem reptes'},{title:'Jocs',emoji:'🎮',ids:[6,7],hint:'Aprenem mentre juguem'}];root.innerHTML=`<div class="hero"><div style="font-size:38px">🌈 ⭐</div><h1>APRENEM</h1><p>Tria una activitat i aprèn jugant!</p></div><div class="row" style="margin:18px 0">${names.map(n=>btn(n,'p'+n,who===n?'active':'')).join('')}</div><div class="stat"><b>Les meves missions</b><span>⭐ ${db[who].length}</span></div>${groups.map(g=>`<section class="folder"><div class="folderhead"><span class="foldericon">${g.emoji}</span><span>${g.title}</span></div><p class="muted" style="margin:0 0 8px">${g.hint}</p><div class="grid">${g.ids.map(i=>`<button class="tile" data-a="c${i}" style="background:${colors[i]}"><span class="emoji">${icons[i]}</span>${cats[i]}</button>`).join('')}</div></section>`).join('')}<p>${btn('📊 Progrés de família','family','back')}</p>${persistent?'':'<p>No es pot desar el progrés en aquest navegador.</p>'}`}
+function isSmall(){return who==='Aday'}
 
-// Ortografia contextualitzada: es tria la paraula sencera dins d'una frase.
-const spellContextEasy=[["De nit, al cel veiem la ___.","lluna","luna","llunna"],["El ___ vigila la casa i borda.","gos","goss","got"],["Per esmorzar, menjo una ___.","poma","pomma","puma"],["El meu ___ és petit i miola.","gat","gatt","cat"],["Quan plou, agafo el ___.","paraigua","paragua","paraigüa"],["Al jardí ha crescut una ___.","flor","fllor","floor"],["Em rento les mans amb ___.","sabó","savo","sabo"],["El peix viu dins l'___.","aigua","aiga","agua"],["Avui vaig a l'___.","escola","escolla","esqola"],["El nen porta una ___ vermella.","jaqueta","jaqeta","jaquetta"],["Un ___ blanc tapa el sol.","núvol","núbol","núvul"],["Per dinar, avui mengem ___.","arròs","arros","arrós"],["El conill té les orelles ___.","llargues","llarges","llargués"],["La nena juga amb una ___.","pilota","pilotta","piloda"],["El meu avi llegeix un ___.","llibre","libre","llibre"],["A la granja hi ha una ___.","gallina","galina","gallinna"],["El nen dibuixa una ___.","casa","cassa","caza"],["Al matí em menjo un ___.","entrepà","entrepá","entrepaa"],["El tren arriba a l'___.","estació","estacio","estassió"],["Em poso el ___ quan fa fred.","jersei","gersei","jerssei"]];
-const spellContextHard=[["Ahir vam passejar pel ___.","carrer","carer","carrér"],["El meu germà toca la ___.","guitarra","guitara","guitarraa"],["Una ___ vola de flor en flor.","papallona","papalona","papall·lona"],["Per fer el pastís, necessitem ___.","farina","farinna","farena"],["El metge treballa a l'___.","hospital","ospital","hospittal"],["Quan fa fred, em poso una ___.","jaqueta","jaqeta","jaquetta"],["El nen va a la ___ per llegir llibres.","biblioteca","bibliotèca","biblioteka"],["El peix neda a l'___.","aigua","aiga","agua"],["Demà anirem a la ___.","platja","platga","platxa"],["El músic toca el ___.","violí","violi","biolí"],["El pagès treballa al ___.","camp","canp","campp"],["Els ocells fan el niu a l'___.","arbre","abre","arbbre"],["El cotxe s'ha aturat perquè no té ___.","benzina","bensina","benzinna"],["Al zoo vam veure una ___.","girafa","jirafa","guirafa"],["Per obrir la porta, necessito la ___.","clau","cllau","clao"],["El meu cosí m'ha enviat un ___.","missatge","misatge","missatje"],["Quan acabem de jugar, recollim les ___.","joguines","joguïnes","jogines"],["La mestra ha escrit la data a la ___.","pissarra","pisarra","pissara"],["La ___ del rellotge marca les hores.","agulla","agula","agulla"],["A la tardor, les fulles cauen dels ___.","arbres","abres","arbbres"],["El nen va explicar una ___ molt divertida.","història","historia","istòria"],["La ___ és un instrument de corda.","guitarra","guitara","guitarraa"],["Després de dinar, hem anat a fer un ___.","passeig","passeix","paseig"],["La ___ de l'hospital és molt amable.","metgessa","metjessa","metgesa"],["Hem fet una excursió fins al ___.","cim","sim","çim"],["El meu pare ha comprat una ___ de xocolata.","pastilla","pastila","pastiyya"],["La nena ha posat el dibuix a la ___.","paret","parret","paredd"],["Per arribar-hi, hem de travessar el ___.","passadís","pasadís","passadiz"],["El ___ de la classe és molt tranquil.","silenci","silènci","silensi"],["A l'hivern, a vegades neva a la ___.","muntanya","muntalla","muntanya"]];
-function q(text,opts,correct=0,story='',why=''){let a=shuffle(opts.map((v,i)=>({v,ok:i===correct})));return {text,opts:a.map(x=>x.v),correct:a.findIndex(x=>x.ok),story,why}}
-function numeric(t,n,why){let vals=[n,n+1,n+2,n+3];return q(t,vals.map(String),0,'',why)}
-let extra={Aday:[],Daniela:[],spellEasy:[],spellHard:[]};
-function bank(){return who==='Aday'?[...easy,...extra.Aday]:[...hard,...extra.Daniela]}
-function safeRow(row,n){return Array.isArray(row)&&row.length===n&&row.every(x=>typeof x==='string'&&x.length>0&&x.length<2000&&!/[<>&]/.test(x))}
-async function loadBank(){try{const r=await fetch('./banc.json',{cache:'no-cache'});if(!r.ok)return;const data=await r.json();for(const k of Object.keys(extra)){if(Array.isArray(data[k]))extra[k]=data[k].filter(row=>safeRow(row,k.startsWith('spell')?4:9))}}catch(e){}}
-
-function generate(c){let small=who==='Aday';
-if(c===0){return pick('comprensio',bank(),3).map(s=>{let j=rand(2)?1:5;return q(s[j],s.slice(j+1,j+4),0,s[0],'Busca la pista dins del text.')})}
-if(c===2){
-const base=small?spellContextEasy:spellContextHard;
-const add=small?extra.spellEasy:extra.spellHard;
-// Només afegim preguntes externes amb opcions de paraules completes, no lletres soltes.
-const contextualExtra=add.filter(s=>Array.isArray(s)&&s.length>=4&&s.slice(1).every(x=>String(x).trim().length>2));
-return pick('ortografia',[...base,...contextualExtra],5).map(s=>q(s[0],s.slice(1),0,'','Molt bé! Has triat la paraula ben escrita dins la frase.'));
+function makeMCQ(text,opts,correctIdx=0,story='',why='',label=''){
+  let a=shuffle(opts.map((v,i)=>({v,ok:i===correctIdx})));
+  return {kind:'mcq',label,text,opts:a.map(x=>x.v),correct:a.findIndex(x=>x.ok),story,why};
 }
-let a=[];for(let i=0;i<5;i++){let x=2+rand(small?9:89),y=1+rand(small?8:45);
-if(c===3){let sub=i%2===1;if(small){x=12+rand(28);y=11+rand(18)}if(sub&&y>x)[x,y]=[y,x];a.push({kind:'written',x,y,op:sub?'−':'+',answer:sub?x-y:x+y,why:`El resultat és ${sub?x-y:x+y}.`})}
-if(c===4){x=small?2+rand(3):12+rand(38);y=2+rand(small?3:8);a.push({kind:'written',x,y,op:'×',answer:x*y,why:`${x} × ${y} = ${x*y}.`})}
-if(c===5){let sub=i%2===1;if(sub&&y>x)[x,y]=[y,x];let n=sub?x-y:x+y;let items=shuffle(['galetes','llapis','cromos','globus','llibres'])[0];a.push(numeric(sub?`Hi ha ${x} ${items} i en retirem ${y}. Quants en queden?`:`Tenim ${x} ${items} i n’afegim ${y}. Quants n’hi ha ara?`,n,`Cal ${sub?'restar':'sumar'}: ${n}.`))}
-}return a}
-function begin(c){cat=c;idx=0;score=0;if(c===1){readText=pick('lectura',bank(),1)[0][0];readWords=readText.trim().split(/\s+/).length;reading();return}if(c===6){memoryStart();return}if(c===7){qs=[...generate(0).slice(0,1),...generate(2).slice(0,1),...generate(3).slice(0,2),...generate(5).slice(0,1)];show();return}qs=generate(c);show()}
-function show(){if(idx>=qs.length){record({cat,score,total:qs.length});return}page='quiz';tries=0;answered=false;let v=qs[idx];if(v.kind==='written'){showArithmetic(v);return}root.innerHTML=`${btn('‹ Missions','home','back')}<div class="stat"><b>${icons[cat]} ${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div><div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div><div class="panel">${v.story?`<div class="story">${v.story}</div>`:''}${cat===2?'<p class="muted">Llegeix la frase i tria la paraula ben escrita.</p>':''}<h2>${v.text}</h2>${v.opts.map((o,i)=>btn(o,'ans'+i,'opt')).join('')}<div id="fb" aria-live="polite"></div></div>`}
+
+/* ==================== GENERADORS DE MATEMÀTIQUES ==================== */
+function makeVerticalCarry(isSub){
+  if(isSmall()){
+    let x=10+rand(25), y=2+rand(9);
+    if(isSub){ if(y>x)[x,y]=[y,x]; return {kind:'written',label:'Càlcul en vertical',x,y,op:'−',answer:x-y,why:`${x} −${y} = ${x-y}.`}; } return {kind:'written',label:'Càlcul en vertical',x,y,op:'+',answer:x+y,why:`${x} + ${y} =${x+y}.`};
+  }
+  // Daniela / Convidat: forcem portant-ne!
+  let x,y;
+  if(!isSub){
+    let u1=5+rand(5), u2=10-u1+rand(u1); if(u2>9)u2=9;
+    let d1=1+rand(6), d2=1+rand(3);
+    x=d1*10+u1; y=d2*10+u2;
+    return {kind:'written',label:'Suma portant-ne',x,y,op:'+',answer:x+y,why:`${u1}+${u2}=${u1+u2} (portem 1 desena). Total: ${x+y}.`};
+  } else {
+    let u1=rand(6), u2=u1+1+rand(9-u1); if(u2>9)u2=9;
+    let d2=1+rand(4), d1=d2+1+rand(4);
+    x=d1*10+u1; y=d2*10+u2;
+    return {kind:'written',label:'Resta portant-ne',x,y,op:'−',answer:x-y,why:`Com que ${u1} <${u2}, demanem una desena al ${d1}. Resultat: ${x-y}.`};
+  }
+}
+
+function makeMentalMath(){
+  let small=isSmall();
+  let x=small?2+rand(9):10+rand(40);
+  let y=small?2+rand(6):5+rand(15);
+  let sub=rand(2)===1;
+  if(sub&&y>x)[x,y]=[y,x];
+  let ans=sub?x-y:x+y;
+  return {kind:'input',label:'Càlcul mental',text:`Resol mentalment: ${x}${sub?'−':'+'} ${y} = ?`,answer:ans,why:`${x} ${sub?'−':'+'}${y} = ${ans}.`}; }  function makeMultQuestion(){ let small=isSmall(); let a=small?(1+rand(3)):(2+rand(6)); let b=small?(2+rand(4)):(2+rand(9)); let prod=a*b; let mode=rand(3); if(mode===0){ let opts=[prod,prod+a,Math.max(1,prod-b),prod+2]; opts=[...new Set(opts)]; while(opts.length<4)opts.push(prod+opts.length+1); return makeMCQ(`Quant és ${a} × ${b}?`,opts.slice(0,4).map(String),0,'',`${a} × ${b} =${prod}.`,'Joc de multiplicacions');
+  } else if(mode===1){
+    let opts=[b,b+1,Math.max(1,b-1),b+2];
+    return makeMCQ(`Troba el número que falta: ${a} × ___ = ${prod}`,opts.map(String),0,'',`${a} × ${b} =${prod}.`,'Completa la multiplicació');
+  } else {
+    let repeated=Array(b).fill(a).join(' + ');
+    let wrong1=Array(Math.max(1,b-1)).fill(a).join(' + ');
+    let wrong2=Array(b).fill(a+1).join(' + ');
+    let wrong3=`${a} +${b}`;
+    return makeMCQ(`Quina suma és igual a ${a} ×${b}?`,[repeated,wrong1,wrong2,wrong3],0,'',`${a} ×${b} vol dir sumar ${a} un total de${b} vegades.`,'Multiplicar és sumar iguals');
+  }
+}
+
+function makeProblem(forceMcq=null){
+  let small=isSmall();
+  let x=small?(6+rand(12)):(24+rand(45));
+  let y=small?(3+rand(7)):(8+rand(25));
+  let sub=rand(2)===1;
+  if(sub&&y>x)[x,y]=[y,x];
+  let ans=sub?x-y:x+y;
+  let items=shuffle(['galetes','cromos','llapis','globus','llibres','caniques'])[0];
+  let text=sub?`A una capsa hi havia ${x}${items} i n’hem agafat ${y}. Quants en queden?`:`Tenim ${x}${items} i n’hem comprat ${y} més. Quants en tenim ara?`;
+  let useMcq=forceMcq!==null?forceMcq:(rand(2)===0);
+  if(useMcq){
+    let opts=[ans,ans+1,Math.max(0,ans-1),ans+10];
+    return makeMCQ(text,opts.map(String),0,'',`Cal ${sub?'restar':'sumar'}:${x} ${sub?'−':'+'}${y} = ${ans}.`,'Problema (A/B/C/D)'); } return {kind:'input',label:'Problema (escriu la resposta)',text,answer:ans,why:`Cal ${sub?'restar':'sumar'}: ${x}${sub?'−':'+'} ${y} =${ans}.`};
+}
+
+function buildSpellQuestion(item){
+  if(item.kind==='anagram'){
+    let target=item.fixed||item.word;
+    let letters=item.overrideLetters?shuffle([...item.overrideLetters]):shuffle(item.word.split(''));
+    return {kind:'anagram',label:item.label,word:target,letters,hint:item.hint,why:`La paraula és ${target}!`};
+  }
+  return makeMCQ(item.text,item.opts,0,'',item.why,item.label);
+}
+
+function generate(c){
+  let small=isSmall();
+  if(c===0){
+    let texts=pick('comprensio',small?compEasy:compHard,2);
+    let out=[];
+    texts.forEach(t=>{
+      t.questions.forEach(qu=>{
+        if(qu.kind==='order'){
+          out.push({kind:'order',label:qu.label,story:`<span class="badge">${t.type}</span><br>${t.story}`,text:qu.text,correctOrder:qu.items,shuffled:shuffle([...qu.items]),why:'Has ordenat correctament tots els fets!'});
+        } else {
+          out.push(makeMCQ(qu.text,qu.opts,0,`<span class="badge">${t.type}</span><br>${t.story}`,qu.why,qu.label));
+        }
+      });
+    });
+    return out.slice(0,5);
+  }
+  if(c===2){
+    let bank=small?spellBankEasy:spellBankHard;
+    return pick('ortografia',bank,5).map(buildSpellQuestion);
+  }
+  if(c===3){
+    // 5 exercicis: sempre 3 verticals (portant-ne per a Daniela) + 2 combinats (A/B/C/D o mental)
+    return [
+      makeVerticalCarry(false),
+      makeVerticalCarry(true),
+      makeVerticalCarry(rand(2)===1),
+      makeMentalMath(),
+      (()=>{let p=makeVerticalCarry(rand(2)===1);let opts=[p.answer,p.answer+1,Math.max(0,p.answer-1),p.answer+10];return makeMCQ(`Tria el resultat correcte: ${p.x} ${p.op}${p.y}`,opts.map(String),0,'',p.why,'Tria la resposta')})()
+    ];
+  }
+  if(c===4){
+    return Array.from({length:5},()=>makeMultQuestion());
+  }
+  if(c===5){
+    return [makeProblem(false),makeProblem(true),makeProblem(false),makeProblem(true),makeProblem(null)];
+  }
+  if(c===7){
+    // Missió sorpresa de 10 reptes exactament com s'ha demanat:
+    // 3 operacions en vertical + 2 preguntes A/B/C/D + 2 càlculs mentals + 1 troba l'error + 2 problemes
+    let sBank=small?spellBankEasy:spellBankHard;
+    let errItems=sBank.filter(x=>x.label && x.label.toLowerCase().includes('error'));
+    let errQ=errItems.length?buildSpellQuestion(errItems[rand(errItems.length)]):buildSpellQuestion(sBank[0]);
+    let otherMcq=sBank.filter(x=>x.kind==='mcq' && (!x.label||!x.label.toLowerCase().includes('error')));
+    let m1=buildSpellQuestion(otherMcq[rand(otherMcq.length)]);
+    let cText=(small?compEasy:compHard)[rand(2)];
+    let cMcq=cText.questions.find(x=>x.kind==='mcq');
+    let m2=makeMCQ(cMcq.text,cMcq.opts,0,`<span class="badge">${cText.type}</span><br>${cText.story}`,cMcq.why,cMcq.label);
+    return [
+      makeVerticalCarry(false),
+      makeVerticalCarry(true),
+      makeVerticalCarry(rand(2)===1),
+      m1,
+      m2,
+      makeMentalMath(),
+      makeMentalMath(),
+      errQ,
+      makeProblem(false),
+      makeProblem(true)
+    ];
+  }
+  return [];
+}
+
+/* ==================== PANTALLES ==================== */
+function home(){
+  stop();page='home';
+  const groups=[
+    {title:'Llengua',emoji:'📚',ids:[0,1,2],hint:'Comprensió, lectures més llargues i ortografia variada'},
+    {title:'Matemàtiques',emoji:'🔢',ids:[3,4,5],hint:'Verticals amb llapis, multiplicacions i problemes'},
+    {title:'Jocs i Reptes',emoji:'🎮',ids:[6,7],hint:'Memòria i missions sorpresa de 10 reptes'}
+  ];
+  root.innerHTML=`
+    <div class="hero">
+      <div style="font-size:36px">🌈 ⭐</div>
+      <h1>APRENEM</h1>
+      <p style="margin:6px 0 0">${profileHints[who]}</p>
+    </div>
+    <div class="row" style="margin:18px 0">${names.map(n=>btn(n,'p'+n,who===n?'active':'')).join('')}</div>
+    <div class="stat"><b>Les meves missions</b><span>⭐ ${db[who].length}</span></div>${groups.map(g=>`
+      <section class="folder">
+        <div class="folderhead"><span class="foldericon">${g.emoji}</span><span>${g.title}</span></div>
+        <p class="muted" style="margin:0 0 8px">${g.hint}</p>
+        <div class="grid">${g.ids.map(i=>`<button class="tile" data-a="c${i}" style="background:${colors[i]}"><span class="emoji">${icons[i]}</span>${cats[i]}</button>`).join('')}</div>
+      </section>
+    `).join('')}
+    <p>${btn('📊 Progrés de família','family','back')}</p>
+    ${persistent?'':'<p class="muted">No es pot desar el progrés en aquest navegador.</p>'}
+  `;
+}
+
+function begin(c){
+  cat=c;idx=0;score=0;
+  if(c===1){
+    let arr=isSmall()?readEasy:readHard;
+    let picked=pick('lectura',arr.map((_,i)=>i),1)[0];
+    readIdx=picked;
+    readText=arr[picked];
+    readWords=readText.trim().split(/\s+/).length;
+    reading();
+    return;
+  }
+  if(c===6){memoryStart();return}
+  qs=generate(c);
+  show();
+}
+
+function show(){
+  if(idx>=qs.length){record({cat,score,total:qs.length});return}
+  page='quiz';tries=0;answered=false;anagramPick=[];orderPick=[];
+  let v=qs[idx];
+  if(v.kind==='written'){showArithmetic(v);return}
+  if(v.kind==='input'){showInput(v);return}
+  if(v.kind==='anagram'){showAnagram(v);return}
+  if(v.kind==='order'){showOrder(v);return}
+  const letters=['A','B','C','D'];
+  root.innerHTML=`
+    ${btn('‹ Missions','home','back')}
+    <div class="stat"><b>${icons[cat]}${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
+    <div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div>
+    <div class="panel">
+      ${v.label?`<span class="badge">${v.label}</span>`:''}
+      ${v.story?`<div class="story" style="margin-bottom:14px">${v.story}</div>`:''}
+      <h2>${v.text}</h2>${v.opts.map((o,i)=>`<button class="opt" data-a="ans${i}"><span class="opt-letter">${letters[i]||i+1}</span>${o}</button>`).join('')}
+      <div id="fb" aria-live="polite"></div>
+    </div>
+  `;
+}
+
+function showInput(v){
+  root.innerHTML=`
+    ${btn('‹ Missions','home','back')}
+    <div class="stat"><b>${icons[cat]}${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
+    <div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div>
+    <div class="panel">
+      ${v.label?`<span class="badge">${v.label}</span>`:''}
+      <h2>${v.text}</h2>
+      <input id="written-answer" class="answer-input" inputmode="numeric" autocomplete="off" placeholder="Resultat">
+      <div class="row"><button data-a="checkwritten" class="primary">Enviar resposta</button></div>
+      <div id="fb" aria-live="polite"></div>
+    </div>
+  `;
+}
+
+function showAnagram(v){
+  renderAnagram(v);
+}
+function renderAnagram(v){
+  let currentWord=anagramPick.map(i=>v.letters[i]).join('');
+  root.innerHTML=`
+    ${btn('‹ Missions','home','back')}
+    <div class="stat"><b>${icons[cat]}${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
+    <div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div>
+    <div class="panel">
+      <span class="badge">${v.label||'Ordena les lletres'}</span>
+      <h2>Forma la paraula correcta</h2>
+      <p class="muted">Pista: ${v.hint}</p>
+      <div class="word-slot">${currentWord||'—'}</div>
+      <div class="letter-bank">
+        ${v.letters.map((ch,i)=>`<button class="letter-btn" data-a="apick${i}" ${anagramPick.includes(i)||answered?'disabled':''}>${ch}</button>`).join('')}
+      </div>
+      <div class="row">
+        <button data-a="aclear" ${answered?'disabled':''}>🧽 Esborrar lletres</button>
+        <button data-a="acheck" class="primary" ${answered?'disabled':''}>Comprovar</button>
+      </div>
+      <div id="fb" aria-live="polite"></div>
+    </div>
+  `;
+}
+
+function showOrder(v){
+  renderOrder(v);
+}
+function renderOrder(v){
+  root.innerHTML=`
+    ${btn('‹ Missions','home','back')}
+    <div class="stat"><b>${icons[cat]}${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
+    <div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div>
+    <div class="panel">
+      <span class="badge">${v.label||'Ordena els fets'}</span>
+      <div class="story" style="margin-bottom:14px">${v.story}</div>
+      <h2>${v.text}</h2>${v.shuffled.map((txt,i)=>{
+        let pos=orderPick.indexOf(i);
+        return `<button class="order-item" data-a="opick${i}" ${pos>=0||answered?'disabled':''}>
+          <span>${pos>=0?`<span class="order-num">${pos+1}</span>`:''}${txt}</span>
+        </button>`;
+      }).join('')}
+      <div class="row" style="margin-top:12px">
+        <button data-a="oclear" ${answered?'disabled':''}>↺ Tornar a ordenar</button>
+        <button data-a="ocheck" class="primary" ${answered||orderPick.length<v.shuffled.length?'disabled':''}>Comprovar ordre</button>
+      </div>
+      <div id="fb" aria-live="polite"></div>
+    </div>
+  `;
+}
+
 function showArithmetic(v){
-const digits=Math.max(String(v.x).length,String(v.y).length,2),pad=digits===2?150:190;
-root.innerHTML=`${btn('‹ Missions','home','back')}<div class="stat"><b>${icons[cat]} ${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div><div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div><div class="panel"><p>Resol l’operació en vertical. Pots escriure amb l’Apple Pencil o amb el dit.</p><div class="vertical-op"><div class="op-num">${v.x}</div><div class="op-num"><span>${v.op}</span>${v.y}</div><div class="op-line"></div><div class="op-answer">?</div></div><label for="written-answer">Escriu el resultat</label><input id="written-answer" class="answer-input" inputmode="numeric" autocomplete="off" placeholder="Resultat"><p class="muted">Espai per fer els càlculs i apuntar les desenes que t’emportes:</p><canvas id="workpad" aria-label="Espai per escriure els càlculs"></canvas><div class="row"><button data-a="clearpad">🧽 Esborrar</button><button data-a="checkwritten" class="active">Comprovar</button></div><div id="fb" aria-live="polite"></div></div>`;
-const canvas=document.querySelector('#workpad'),ctx=canvas.getContext('2d');const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=rect.width*dpr;canvas.height=220*dpr;ctx.scale(dpr,dpr);ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#302d49';
-let drawing=false;
-function point(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
-canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const [x,y]=point(e);ctx.beginPath();ctx.moveTo(x,y);e.preventDefault()});
-canvas.addEventListener('pointermove',e=>{if(!drawing)return;const [x,y]=point(e);ctx.lineTo(x,y);ctx.stroke();e.preventDefault()});
-canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+  root.innerHTML=`
+    ${btn('‹ Missions','home','back')}
+    <div class="stat"><b>${icons[cat]}${cats[cat]}</b><span>${idx+1}/${qs.length}</span></div>
+    <div class="track"><div class="fill" style="width:${idx/qs.length*100}%"></div></div>
+    <div class="panel">
+      ${v.label?`<span class="badge">${v.label}</span>`:''}
+      <p>Fes l’operació amb el llapis a la pissarra i escriu el resultat a la casella.</p>
+      <div class="vertical-op">
+        <div class="op-num">${v.x}</div>
+        <div class="op-num"><span>${v.op}</span>${v.y}</div>
+        <div class="op-line"></div>
+        <div class="op-answer" id="op-res">?</div>
+      </div>
+      <label for="written-answer" class="muted" style="display:block;text-align:center">Escriu la resposta:</label>
+      <input id="written-answer" class="answer-input" inputmode="numeric" autocomplete="off" placeholder="Resultat">
+      <p class="muted" style="margin-bottom:6px">Pissarra per escriure amb Apple Pencil o dit (esborrar només neteja el traç):</p>
+      <canvas id="workpad" aria-label="Pissarra per fer càlculs"></canvas>
+      <div class="row" style="margin-top:12px">
+        <button data-a="clearpad">🧽 Esborrar traç</button>
+        <button data-a="checkwritten" class="primary">Enviar</button>
+      </div>
+      <div id="fb" aria-live="polite"></div>
+    </div>
+  `;
+  const canvas=document.querySelector('#workpad'), ctx=canvas.getContext('2d');
+  const rect=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  canvas.width=rect.width*dpr; canvas.height=230*dpr;
+  ctx.scale(dpr,dpr); ctx.lineWidth=3; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#302d49';
+  let drawing=false;
+  const point=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const [x,y]=point(e);ctx.beginPath();ctx.moveTo(x,y);e.preventDefault()});
+  canvas.addEventListener('pointermove',e=>{if(!drawing)return;const [x,y]=point(e);ctx.lineTo(x,y);ctx.stroke();e.preventDefault()});
+  canvas.addEventListener('pointerup',()=>drawing=false);
+  canvas.addEventListener('pointercancel',()=>drawing=false);
 }
-function answer(i,b){if(answered)return;let v=qs[idx],fb=document.querySelector('#fb');if(i!==v.correct){tries++;b.disabled=true;fb.innerHTML='<p>💡 Torna-ho a provar amb calma.</p>';return}answered=true;if(!tries)score++;root.querySelectorAll('[data-a^="ans"]').forEach(x=>x.disabled=true);b.style.background='#d1ebdf';fb.innerHTML=`<div class="feedback">🌟 Molt bé! ${v.why}</div>${btn('Continuar →','next','primary')}`}
-function reading(){page='read';root.innerHTML=`${btn('‹ Missions','home','back')}<h2>⏱️ Fluïdesa lectora</h2><p>Llegeix en veu alta, amb calma i respectant els punts.</p><div class="story">${readText}</div><p class="muted">El temps és opcional. No és una cursa.</p><div id="clock" style="font-size:28px">0 s</div><p>${btn('Començar','start','primary')} ${btn('Sense cronòmetre','untimed','back')}</p>`}
-function readEnd(sec){stop();page='readEnd';readSec=sec;root.innerHTML=`<h2>📖 Lectura acabada</h2><p>${sec?`Temps: ${sec} s · ${Math.round(readWords*60/sec)} paraules/min (aproximació, sense comptar errors).`:''}</p><p>Com t’ha anat?</p><div class="row">${btn('😊 Bé','feel0')}${btn('🤔 M’he encallat','feel1')}</div>`}
-function record(data){db[who].push({...data,date:new Date().toISOString()});save();page='finish';root.innerHTML=`<div class="hero" style="text-align:center"><div style="font-size:52px">🏆 ⭐</div><h1>Missió completada!</h1><p>Has guanyat una estrella per practicar.</p>${btn('Tornar a les missions','home','primary')}</div>`}
+
+function answer(i,b){
+  if(answered)return;
+  let v=qs[idx], fb=document.querySelector('#fb');
+  if(i!==v.correct){
+    tries++; b.disabled=true;
+    fb.innerHTML='<div class="feedback err">💡 Torna-ho a provar amb calma.</div>';
+    return;
+  }
+  answered=true; if(!tries)score++;
+  root.querySelectorAll('[data-a^="ans"]').forEach(x=>x.disabled=true);
+  b.style.background='#d1ebdf';
+  fb.innerHTML=`<div class="feedback">🌟 Molt bé! ${v.why}</div>${btn('Següent →','next','primary')}`;
+}
+
+/* ==================== LECTURA ==================== */
+function reading(){
+  page='read';
+  let prev=lastRead[who][readIdx];
+  root.innerHTML=`
+    ${btn('‹ Missions','home','back')}
+    <h2>⏱️ Fluïdesa i velocitat lectora</h2>
+    <p>Llegeix en veu alta, amb calma i respectant els punts. El text té <b>${readWords} paraules</b>.</p>${prev?`<div class="compare-box">📊 <b>Última vegada en aquesta lectura:</b> ${prev.sec} s · ${prev.ppm} paraules/min</div>`:''}
+    <div class="story">${readText}</div>
+    <p class="muted">El cronòmetre és opcional.</p>
+    <div id="clock" style="font-size:30px;font-weight:700;margin:8px 0">0 s</div>
+    <p>${btn('Començar lectura','start','primary')} ${btn('Sense cronòmetre','untimed','back')}</p>
+  `;
+}
+
+function readEnd(sec){
+  stop(); page='readEnd'; readSec=sec;
+  let ppm=sec?Math.round(readWords*60/sec):0;
+  let prev=lastRead[who][readIdx];
+  let compareHtml='';
+  if(sec && prev){
+    let diff=ppm-prev.ppm;
+    compareHtml=`<div class="compare-box">Comparació amb el teu intent anterior: <b>${diff>0?`+${diff} p/m (has millorat!)`:diff===0?'Mateixa velocitat':`${diff} p/m`}</b> (abans: ${prev.ppm} p/m).</div>`;
+  }
+  if(sec){ lastRead[who][readIdx]={sec,ppm}; save(); }
+  root.innerHTML=`
+    <h2>📖 Lectura acabada</h2>
+    <p>${sec?`Temps: <b>${sec} s</b> · Paraules llegides: <b>${readWords}</b> · <b>${ppm} paraules/min</b> (aproximat).`:`Has llegit un text de ${readWords} paraules sense cronòmetre.`}</p>
+    ${compareHtml}
+    <p>Com t’ha anat?</p>
+    <div class="row">${btn('😊 Molt bé','feel0')}${btn('🤔 M’he encallat una mica','feel1')}</div>
+    <p style="margin-top:14px">${btn('🔁 Repetir aquesta mateixa lectura','repeatread','back')}</p>
+  `;
+}
+
+function record(data){
+  db[who].push({...data,date:new Date().toISOString()});save();
+  page='finish';
+  root.innerHTML=`
+    <div class="hero" style="text-align:center">
+      <div style="font-size:52px">🏆 ⭐</div>
+      <h1>Missió completada!</h1>
+      ${data.total?`<p>Encerts al primer intent: <b>${data.score}/${data.total}</b></p>`:''}
+      <p>Has guanyat una estrella per practicar.</p>
+      ${btn('Tornar a les missions','home','primary')}
+    </div>
+  `;
+}
+
+/* ==================== MEMÒRIA ==================== */
 let deck=[],openCards=[],matched=[],locked=false,memMoves=0,memToken=0;
 function memoryStart(){deck=shuffle(['🐱','🐶','🦊','🐸','🐼','🦋'].flatMap(x=>[x,x]));openCards=[];matched=[];locked=false;memMoves=0;memToken++;memoryShow()}
-function memoryShow(){page='memory';root.innerHTML=`${btn('‹ Missions','home','back')}<h2>🃏 Joc de memòria</h2><p>Gira dues cartes i troba les parelles.</p><div class="stat"><b>Parelles: ${matched.length/2}/6</b><span>Intents: ${memMoves}</span></div><div class="memorygrid">${deck.map((v,i)=>`<button class="memory ${matched.includes(i)?'done':''}" data-a="mem${i}" ${matched.includes(i)?'disabled':''}>${matched.includes(i)||openCards.includes(i)?v:'❓'}</button>`).join('')}</div>`}
+function memoryShow(){page='memory';root.innerHTML=`${btn('‹ Missions','home','back')}<h2>🃏 Joc de memòria</h2><p>Gira dues cartes i troba les parelles.</p><div class="stat"><b>Parelles: ${matched.length/2}/6</b><span>Intents:${memMoves}</span></div><div class="memorygrid">${deck.map((v,i)=>`<button class="memory ${matched.includes(i)?'done':''}" data-a="mem${i}" ${matched.includes(i)?'disabled':''}>${matched.includes(i)||openCards.includes(i)?v:'❓'}</button>`).join('')}</div>`}
 function memoryFlip(i){if(locked||matched.includes(i)||openCards.includes(i))return;openCards.push(i);memoryShow();if(openCards.length===2){memMoves++;let [a,b]=openCards;if(deck[a]===deck[b]){matched.push(a,b);openCards=[];if(matched.length===deck.length){record({cat:6,moves:memMoves});return}memoryShow()}else{locked=true;let token=memToken;setTimeout(()=>{if(page==='memory'&&token===memToken){openCards=[];locked=false;memoryShow()}},850)}}}
-function family(){stop();page='family';let s=db[who];root.innerHTML=`${btn('‹ Missions','home','back')}<h1>Progrés de família</h1><div class="row">${names.map(n=>btn(n,'p'+n,who===n?'active':'')).join('')}</div><div class="panel"><h2>⭐ ${s.length} missions</h2>${cats.map((c,i)=>{let r=s.filter(x=>x.cat===i),total=r.reduce((a,x)=>a+(x.total||0),0),correct=r.reduce((a,x)=>a+(x.score||0),0);return `<div class="stat"><b>${icons[i]} ${c}</b><span>${r.length} missions</span></div>${total?`<div class="track"><div class="fill" style="width:${100*correct/total}%"></div></div><p class="muted">${correct}/${total} encerts al primer intent</p>`:''}`}).join('')}</div><h2>Historial</h2>${s.length?[...s].reverse().map(x=>`<div class="history">${new Date(x.date).toLocaleDateString('ca-ES')} · ${cats[x.cat]||'Missió'} ${x.total?`· ${x.score}/${x.total} al primer intent`:''}${x.sec?` · ${x.sec} s · ${Math.round(x.words*60/x.sec)} p/m aproximades`:''}${x.feel!==undefined?(x.feel?' · Amb dificultat':' · Bé'):''}${x.moves?` · ${x.moves} intents`:''}</div>`).join(''):'<p>Encara no hi ha missions registrades.</p>'}<p class="muted">Dades locals d’aquest dispositiu. Si s’esborren les dades del lloc, es pot perdre l’historial.</p>${btn('Exportar còpia','export','back')}`}
-root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let a=b.dataset.a;if(a==='home'){home();return}if(a==='family'){family();return}if(a.startsWith('p')){who=a.slice(1);page==='family'?family():home();return}if(a.startsWith('c')){begin(+a.slice(1));return}if(a.startsWith('ans')){answer(+a.slice(3),b);return}if(a.startsWith('mem')){memoryFlip(+a.slice(3));return}if(a==='next'){idx++;show();return}if(a==='start'){started=Date.now();b.dataset.a='stop';b.textContent='He acabat';root.querySelector('[data-a="untimed"]').disabled=true;clock=setInterval(()=>{let el=document.querySelector('#clock');if(el)el.textContent=Math.floor((Date.now()-started)/1000)+' s'},250);return}if(a==='stop'){readEnd(Math.max(1,Math.round((Date.now()-started)/1000)));return}if(a==='untimed'){readEnd(0);return}if(a.startsWith('feel')){record({cat:1,sec:readSec,words:readWords,feel:+a.slice(4)});return}if(a==='clearpad'){let c=document.querySelector('#workpad');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);return}if(a==='checkwritten'){if(answered)return;let field=document.querySelector('#written-answer'),v=qs[idx],fb=document.querySelector('#fb'),val=Number(field.value.trim());if(field.value.trim()===''||!Number.isFinite(val)){fb.innerHTML='<p>Escriu el resultat abans de comprovar.</p>';return}if(val!==v.answer){tries++;fb.innerHTML='<p>💡 Encara no és correcte. Revisa les columnes i torna-ho a provar.</p>';return}answered=true;if(!tries)score++;fb.innerHTML=`<p>🎉 Molt bé! ${v.why}</p>${btn('Següent','next','active')}`;return}if(a==='export'){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='aprenem-progres.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}});
-loadBank();home();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>{});
-</script></body></html>
+
+/* ==================== PROGRÉS FAMÍLIA ==================== */
+function family(){
+  stop();page='family';let s=db[who];
+  root.innerHTML=`
+    ${btn('‹ Missions','home','back')}
+    <h1>Progrés de família</h1>
+    <div class="row">${names.map(n=>btn(n,'p'+n,who===n?'active':'')).join('')}</div>
+    <div class="panel">
+      <h2>⭐ ${s.length} missions</h2>${cats.map((c,i)=>{
+        let r=s.filter(x=>x.cat===i),total=r.reduce((a,x)=>a+(x.total||0),0),correct=r.reduce((a,x)=>a+(x.score||0),0);
+        return `<div class="stat"><b>${icons[i]} ${c}</b><span>${r.length} missions</span></div>${total?`<div class="track"><div class="fill" style="width:${100*correct/total}%"></div></div><p class="muted">${correct}/${total} encerts al primer intent</p>`:''}`;
+      }).join('')}
+    </div>
+    <h2>Historial</h2>
+    ${s.length?[...s].reverse().map(x=>`<div class="history">${new Date(x.date).toLocaleDateString('ca-ES')} · ${cats[x.cat]||'Missió'} ${x.total?`· ${x.score}/${x.total} al primer intent`:''}${x.sec?` · ${x.sec} s · ${Math.round(x.words*60/x.sec)} p/m`:''}${x.feel!==undefined?(x.feel?' · Amb dificultat':' · Bé'):''}${x.moves?` · ${x.moves} intents`:''}</div>`).join(''):'<p>Encara no hi ha missions registrades.</p>'}
+    <p class="muted">Dades des
