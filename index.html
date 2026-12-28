@@ -28,8 +28,9 @@ button:disabled{opacity:.75}
 .emoji{font-size:32px;display:block;margin-bottom:6px}
 .panel{background:#fff;border:2px solid #f1eafa;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #55466b0d}
 .primary{background:#6150a1;color:white;font-weight:650}
-.opt{display:block;width:100%;min-height:60px;font-size:19px;padding:15px 18px;border:2px solid #e8e1f4;text-align:left;background:#f7f4fc;margin:10px 0}
+.opt{display:block;width:100%;min-height:60px;font-size:19px;padding:15px 18px;border:2px solid #e8e1f4;text-align:left;background:#f7f4fc;margin:10px 0;transition:background .15s ease,border-color .15s ease}
 .opt:active{background:#e5dcff}
+.opt.selected{background:#e5dcff;border-color:#6150a1;outline:3px solid #6150a1}
 .opt-letter{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#6150a1;color:#fff;font-size:15px;font-weight:700;margin-right:10px}
 .muted{color:#625e72;font-size:15px}
 .track{height:10px;background:#e5dfef;border-radius:20px;overflow:hidden}
@@ -50,7 +51,7 @@ button:disabled{opacity:.75}
 .folder .grid{margin-top:8px}
 .folder .tile{min-height:96px}
 .badge{display:inline-block;background:#efe9ff;color:#51427f;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:8px}
-.vertical-op{width:200px;margin:16px auto 18px;padding:10px 20px;font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;color:#30234f;background:#faf8ff;border-radius:16px;border:2px solid #ebe4fa}
+.vertical-op{width:200px;margin:16px auto 18px;padding:10px 20px;font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;color:#302d49;background:#faf8ff;border-radius:16px;border:2px solid #ebe4fa}
 .op-num{display:flex;justify-content:flex-end;gap:14px;min-height:46px}
 .op-num span{width:26px;text-align:left;color:#6150a1}
 .op-line{border-top:3px solid #30234f;margin:6px 0}
@@ -205,7 +206,7 @@ function save(){
 }
 
 let who=names[0],cat=0,qs=[],idx=0,score=0,tries=0,answered=false,clock=null,started=0,readText='',readIdx=0,readWords=0,readSec=0,page='home';
-let anagramPick=[], orderPick=[];
+let anagramPick=[], orderPick=[], selectedOpt=null;
 const rand=n=>Math.floor(Math.random()*n);
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function pick(key,items,n){
@@ -414,7 +415,7 @@ function begin(c){
 
 function show(){
   if(idx>=qs.length){record({cat,score,total:qs.length});return}
-  page='quiz';tries=0;answered=false;anagramPick=[];orderPick=[];
+  page='quiz';tries=0;answered=false;anagramPick=[];orderPick=[];selectedOpt=null;
   let v=qs[idx];
   if(v.kind==='written'){showArithmetic(v);return}
   if(v.kind==='input'){showInput(v);return}
@@ -430,6 +431,9 @@ function show(){
       ${v.story?`<div class="story" style="margin-bottom:14px">${v.story}</div>`:''}
       <h2>${v.text}</h2>
       ${v.opts.map((o,i)=>`<button class="opt" data-a="ans${i}"><span class="opt-letter">${letters[i]||i+1}</span>${o}</button>`).join('')}
+      <div class="row" style="margin-top:14px">
+        <button id="btn-confirm-mcq" data-a="confirmmcq" class="primary" disabled>Confirmar resposta</button>
+      </div>
       <div id="fb" aria-live="polite"></div>
     </div>
   `;
@@ -541,15 +545,17 @@ function showArithmetic(v){
 }
 
 function answer(i,b){
-  if(answered)return;
-  let v=qs[idx], fb=document.querySelector('#fb');
+  if(answered||!b)return;
+  let v=qs[idx], fb=document.querySelector('#fb'), cb=document.querySelector('#btn-confirm-mcq');
   if(i!==v.correct){
-    tries++; b.disabled=true;
+    tries++; b.disabled=true; b.classList.remove('selected');
+    selectedOpt=null; if(cb)cb.disabled=true;
     fb.innerHTML='<div class="feedback err">💡 Torna-ho a provar amb calma.</div>';
     return;
   }
   answered=true; if(!tries)score++;
-  root.querySelectorAll('[data-a^="ans"]').forEach(x=>x.disabled=true);
+  root.querySelectorAll('[data-a^="ans"]').forEach(x=>{x.disabled=true;x.classList.remove('selected')});
+  if(cb)cb.style.display='none';
   b.style.background='#d1ebdf';
   fb.innerHTML=`<div class="feedback">🌟 Molt bé! ${v.why}</div>${btn('Següent →','next','primary')}`;
 }
@@ -640,7 +646,21 @@ root.addEventListener('click',e=>{
   if(a==='repeatread'){reading();return}
   if(a.startsWith('p')){who=a.slice(1);page==='family'?family():home();return}
   if(a.startsWith('c')){begin(+a.slice(1));return}
-  if(a.startsWith('ans')){answer(+a.slice(3),b);return}
+  if(a.startsWith('ans')){
+    if(answered||b.disabled)return;
+    selectedOpt=+a.slice(3);
+    root.querySelectorAll('[data-a^="ans"]').forEach(x=>x.classList.remove('selected'));
+    b.classList.add('selected');
+    let cb=document.querySelector('#btn-confirm-mcq');
+    if(cb)cb.disabled=false;
+    return;
+  }
+  if(a==='confirmmcq'){
+    if(answered||selectedOpt===null)return;
+    let target=root.querySelector(`[data-a="ans${selectedOpt}"]`);
+    answer(selectedOpt,target);
+    return;
+  }
   if(a.startsWith('mem')){memoryFlip(+a.slice(3));return}
   if(a==='next'){idx++;show();return}
   if(a==='start'){
