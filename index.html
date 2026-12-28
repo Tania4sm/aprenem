@@ -69,9 +69,6 @@ button:disabled{opacity:.75}
 <main id="app"></main>
 <script>
 const root=document.querySelector('#app'), names=['Daniela','Aday','Convidat'];
-const profileHints={
-  '<p style="margin:6px 0 0">Tria una activitat i aprèn jugant!</p>'
-};
 const cats=['Comprensió lectora','Fluïdesa lectora','Ortografia','Sumes i restes','Multiplicacions','Problemes','Joc de memòria','Missió sorpresa'];
 const icons=['📚','⏱️','✏️','➕','🌟','🧩','🃏','🗺️'];
 const colors=['#d1ebdf','#dce9ff','#ffe2c9','#f6dce7','#e7dcff','#ffedba','#d1ebdf','#ffedba'];
@@ -134,7 +131,7 @@ const compHard=[
   },
   {
     type:'Petit misteri',
-    story:'Dilluns al matí, la bibliotecària va notar que el llibre més antic de la sala, «El mapa de les estrelles», havia desaparegut del prestatge. Ningú no havia forçat la porta, però sobre la taula del racó de lectura hi havia unes ulleres rodones, un marcador verd i una nota que deia: «Ho necessito per acabar el meu treball de ciències. Torno abans del pati!». Quan va sonar la timbre, l’avió de paper d’en Nil va caure al costat de les ulleres... i en Nil no duia posades les seves ulleres rodones!',
+    story:'Dilluns al matí, la bibliotecària va notar que el llibre més antic de la sala, «El mapa de les estrelles», havia desaparegut del prestatge. Ningú no havia forçat la porta, però sobre la taula del racó de lectura hi havia unes ulleres rodones, un marcador verd i una nota que deia: «Ho necessito per acabar el meu treball de ciències. Torno abans del pati!». Quan va sonar el timbre, l’avió de paper d’en Nil va caure al costat de les ulleres... i en Nil no duia posades les seves ulleres rodones!',
     questions:[
       {kind:'mcq',label:'Deducció / Misteri',text:'Qui va agafar el llibre de la biblioteca?',opts:['En Nil','La bibliotecària','El conserge','La professora de música'],why:'En Nil no portava les seves ulleres rodones i hi havia unes ulleres rodones a la taula.'},
       {kind:'mcq',label:'Pregunta inferencial',text:'Com sabem que qui el va agafar no el volia robar per sempre?',opts:['Va deixar una nota dient que el tornaria','Va tancar la biblioteca amb clau','Va deixar el llibre al carrer','No li agradava llegir'],why:'La nota explicava que el tornava abans del pati.'},
@@ -184,7 +181,7 @@ const spellBankHard=[
   {kind:'mcq',label:'Completa el petit text',text:'«Per fer el pastís necessitem ___, ous i una ___ de xocolata.»',opts:['farina / rajola','farinna / rajola','farena / ranjola','farina / raxola'],why:'Correcte: «farina» i «rajola».'},
   {kind:'mcq',label:'Sons semblants (b/v, s/ss/ç)',text:'Quina paraula està BEN escrita?',opts:['passadís','pasadís','passadis','paçadís'],why:'Entre vocals sona sorda amb «ss» i porta accent a la «í».'},
   {kind:'mcq',label:'Majúscules',text:'Quina oració fa un ús CORRECTE de les majúscules?',opts:['Dilluns aniré a visitar en Martí a Girona.','dilluns aniré a visitar en martí a girona.','Dilluns aniré a visitar En Martí a girona.','Dilluns aniré a visitar en Martí a girona.'],why:'Principi de frase, nom propi i nom de ciutat van en majúscula.'},
-  {kind:'anagram',label:'Ordena les lletres',word:'LIBRE',fixed:'LLIBRE',hint:'Objecte amb pàgines per llegir (falta una L? no, ordena-les!).',overrideLetters:['L','L','I','B','R','E']},
+  {kind:'anagram',label:'Ordena les lletres',word:'LLIBRE',hint:'Objecte amb pàgines per llegir.'},
   {kind:'anagram',label:'Ordena les lletres',word:'ARBRE',hint:'Planta gran amb tronc, branques i fulles.'},
   {kind:'anagram',label:'Ordena les lletres',word:'CLAU',hint:'Serveix per obrir la porta de casa.'},
   {kind:'anagram',label:'Ordena les lletres',word:'LLUNA',hint:'Brilla al cel de nit.'},
@@ -239,7 +236,6 @@ function makeVerticalCarry(isSub){
     if(isSub){ if(y>x)[x,y]=[y,x]; return {kind:'written',label:'Càlcul en vertical',x,y,op:'−',answer:x-y,why:`${x} − ${y} = ${x-y}.`}; }
     return {kind:'written',label:'Càlcul en vertical',x,y,op:'+',answer:x+y,why:`${x} + ${y} = ${x+y}.`};
   }
-  // Daniela / Convidat: forcem portant-ne!
   let x,y;
   if(!isSub){
     let u1=5+rand(5), u2=10-u1+rand(u1); if(u2>9)u2=9;
@@ -306,7 +302,7 @@ function makeProblem(forceMcq=null){
 function buildSpellQuestion(item){
   if(item.kind==='anagram'){
     let target=item.fixed||item.word;
-    let letters=item.overrideLetters?shuffle([...item.overrideLetters]):shuffle(item.word.split(''));
+    let letters=shuffle(target.split(''));
     return {kind:'anagram',label:item.label,word:target,letters,hint:item.hint,why:`La paraula és ${target}!`};
   }
   return makeMCQ(item.text,item.opts,0,'',item.why,item.label);
@@ -333,7 +329,6 @@ function generate(c){
     return pick('ortografia',bank,5).map(buildSpellQuestion);
   }
   if(c===3){
-    // 5 exercicis: sempre 3 verticals (portant-ne per a Daniela) + 2 combinats (A/B/C/D o mental)
     return [
       makeVerticalCarry(false),
       makeVerticalCarry(true),
@@ -349,8 +344,6 @@ function generate(c){
     return [makeProblem(false),makeProblem(true),makeProblem(false),makeProblem(true),makeProblem(null)];
   }
   if(c===7){
-    // Missió sorpresa de 10 reptes exactament com s'ha demanat:
-    // 3 operacions en vertical + 2 preguntes A/B/C/D + 2 càlculs mentals + 1 troba l'error + 2 problemes
     let sBank=small?spellBankEasy:spellBankHard;
     let errItems=sBank.filter(x=>x.label && x.label.toLowerCase().includes('error'));
     let errQ=errItems.length?buildSpellQuestion(errItems[rand(errItems.length)]):buildSpellQuestion(sBank[0]);
@@ -387,7 +380,7 @@ function home(){
     <div class="hero">
       <div style="font-size:36px">🌈 ⭐</div>
       <h1>APRENEM</h1>
-      <p style="margin:6px 0 0">${profileHints[who]}</p>
+      <p style="margin:6px 0 0">Tria una activitat i aprèn jugant!</p>
     </div>
     <div class="row" style="margin:18px 0">${names.map(n=>btn(n,'p'+n,who===n?'active':'')).join('')}</div>
     <div class="stat"><b>Les meves missions</b><span>⭐ ${db[who].length}</span></div>
